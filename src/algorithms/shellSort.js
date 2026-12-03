@@ -1,13 +1,15 @@
 export const shellSortCode = [
-  'for (let gap = Math.floor(n/2); gap > 0; gap = Math.floor(gap/2)){',
-  '    for (let i = gap; i < arr.length; i += 1){',
-  '        let j = i;',
-  '        while (j >= gap && arr[j-gap] > arr[j]){',
-  '            [arr[j-gap], arr[j]] = [arr[j], arr[j-gap]];',
-  '            j -= gap;',
-  '        }',
-  '    }',
-  '}',
+  'gap = len(arr) // 2',
+  'while gap > 0:',
+  '    for i in range(gap, len(arr)):',
+  '        j = i',
+  '        while j >= gap:',
+  '            if arr[j-gap] > arr[j]:',
+  '                arr[j-gap], arr[j] = arr[j], arr[j-gap]',
+  '                j -= gap',
+  '            else:',
+  '                break',
+  '    gap //= 2',
 ]
 
 export function* shellSort(input) {
@@ -28,7 +30,7 @@ export function* shellSort(input) {
       array: [...arr],
       marks: {},
       message: `간격을 ${gap}(으)로 정하고, ${gap}칸씩 떨어진 값끼리 삽입 정렬합니다.`,
-      line: 0
+      line: 1
     };
 
     for (let i = gap; i < n; i++) {
@@ -38,7 +40,7 @@ export function* shellSort(input) {
           array: [...arr],
           marks: group(gap, j, { [j - gap]: 'compare', [j]: 'compare' }),
           message: `${gap}칸 떨어진 ${arr[j - gap]}, ${arr[j]}를 비교합니다.`,
-          line: 3
+          line: 5
         };
         if (arr[j - gap] > arr[j]) {
           [arr[j - gap], arr[j]] = [arr[j], arr[j - gap]];
@@ -46,10 +48,16 @@ export function* shellSort(input) {
             array: [...arr],
             marks: group(gap, j, { [j - gap]: 'swap', [j]: 'swap' }),
             message: '앞쪽 값이 더 크므로 자리를 바꿉니다.',
-            line: 4
+            line: 6
           };
           j -= gap;
         } else {
+          yield {
+            array: [...arr],
+            marks: group(gap, j, { [j - gap]: 'compare', [j]: 'compare' }),
+            message: '앞쪽 값이 더 작거나 같으므로 멈춥니다.',
+            line: 8
+          };
           break;
         }
       }

@@ -1,12 +1,14 @@
 export const binarySearchCode = [
-  'let lo = 0, hi = arr.length - 1;',
-  'while (lo <= hi){',
-  '    const mid = Math.floor((lo + hi) / 2);',
-  '    if (arr[mid] === target) return mid;',
-  '    if (arr[mid] < target) lo = mid + 1;',
-  '    else hi = mid - 1;',
-  '}',
-  'return -1;',
+  'lo, hi = 0, len(arr)-1',
+  'while lo <= hi:',
+  '    mid = (lo + hi) // 2',
+  '    if arr[mid] == target:',
+  '        return mid',
+  '    elif arr[mid] < target:',
+  '        lo = mid + 1',
+  '    else:',
+  '        hi = mid - 1',
+  'return -1',
 ]
 
 export function* binarySearch({ array, target }) {
@@ -30,6 +32,12 @@ export function* binarySearch({ array, target }) {
   };
 
   while (lo <= hi) {
+    yield {
+      array: arr,
+      marks: range(lo, hi),
+      message: `새로운 루프를 시작합니다.`,
+      line: 1
+    };
     const mid = Math.floor((lo + hi) / 2);
     count++;
     yield {
@@ -44,7 +52,7 @@ export function* binarySearch({ array, target }) {
         array: arr,
         marks: range(lo, hi, { [mid]: 'found' }),
         message: `찾았습니다! ${target}은(는) ${mid}번에 있습니다. (${count}번 비교)`,
-        line: 3
+        line: 4
       };
       return;
     }
@@ -54,7 +62,7 @@ export function* binarySearch({ array, target }) {
         array: arr,
         marks: range(mid + 1, hi),
         message: `${arr[mid]}이(가) ${target}보다 작으므로 왼쪽 절반을 버리고 오른쪽만 봅니다.`,
-        line: 4
+        line: 6
       };
       lo = mid + 1;
     } else {
@@ -62,7 +70,7 @@ export function* binarySearch({ array, target }) {
         array: arr,
         marks: range(lo, mid - 1),
         message: `${arr[mid]}이(가) ${target}보다 크므로 오른쪽 절반을 버리고 왼쪽만 봅니다.`,
-        line: 5
+        line: 8
       };
       hi = mid - 1;
     }
@@ -70,5 +78,5 @@ export function* binarySearch({ array, target }) {
 
   const all = {};
   for (let k = 0; k < n; k++) all[k] = 'dim';
-  yield { array: arr, marks: all, message: `범위가 사라졌습니다. ${target}은(는) 배열에 없습니다. (${count}번 비교)`, line: 7 };
+  yield { array: arr, marks: all, message: `범위가 사라졌습니다. ${target}은(는) 배열에 없습니다. (${count}번 비교)`, line: 9 };
 }

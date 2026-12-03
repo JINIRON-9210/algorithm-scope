@@ -1,15 +1,15 @@
 export const selectionSortCode = [
-  'for (let i = 0; i < arr.length - 1; i += 1){',
-  '    let minIdx = i;',
-  '    for (let j = i + 1; j < arr.length; j += 1){',
-  '        if (arr[j] < arr[minIdx]){',
-  '            minIdx = j;',
-  '        }',
-  '    }',
-  '    if (minIdx !== i){',
-  '        [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];',
-  '    }',
-  '}',
+  'for i in range(len(arr)-1):',
+  '    min_idx = i',
+  '    for j in range(i+1, len(arr)):',
+  '        if arr[j] < arr[min_idx]:',
+  '            min_idx = j',
+  '        else:',
+  '            pass',
+  '    if min_idx != i:',
+  '        arr[i], arr[min_idx] = arr[min_idx], arr[i]',
+  '    else:',
+  '        pass',
 ]
 
 export function* selectionSort(input) {
@@ -56,6 +56,13 @@ export function* selectionSort(input) {
           message: `뒤쪽이 더 작으므로 최솟값을 ${arr[minIdx]}로 바꿉니다.`,
           line: 4
         };
+      } else {
+        yield {
+          array: [...arr],
+          marks: withSorted({ [minIdx]: 'min', [j]: 'compare' }),
+          message: `최솟값이 더 작거나 같으므로 건너뜁니다.`,
+          line: 5
+        };
       }
     }
 
@@ -66,6 +73,13 @@ export function* selectionSort(input) {
         marks: withSorted({ [i]: 'swap', [minIdx]: 'swap' }),
         message: `가장 작은 값 ${arr[i]}을(를) ${i + 1}번째 자리로 옮깁니다.`,
         line: 8
+      };
+    } else {
+      yield {
+        array: [...arr],
+        marks: withSorted({ [i]: 'min' }),
+        message: `가장 작은 값이 이미 ${i + 1}번째 자리에 있으므로 건너뜁니다.`,
+        line: 9
       };
     }
     sorted.add(i);

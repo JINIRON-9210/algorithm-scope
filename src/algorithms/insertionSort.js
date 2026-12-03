@@ -1,11 +1,12 @@
 export const insertionSortCode = [
-  'for (let i = 1; i < arr.length; i += 1){',
-  '    let j = i;',
-  '    while (j > 0 && arr[j-1] > arr[j]){',
-  '        [arr[j-1], arr[j]] = [arr[j], arr[j-1]];',
-  '        j -= 1;',
-  '    }',
-  '}',
+  'for i in range(1, len(arr)):',
+  '    j = i',
+  '    while j > 0:',
+  '        if arr[j-1] > arr[j]:',
+  '            arr[j-1], arr[j] = arr[j], arr[j-1]',
+  '            j -= 1',
+  '        else:',
+  '            break',
 ]
 
 export function* insertionSort(input) {
@@ -41,7 +42,7 @@ export function* insertionSort(input) {
         array: [...arr],
         marks: prefix(i + 1, { [j - 1]: 'compare', [j]: 'active' }),
         message: `${arr[j - 1]}, ${arr[j]}를 비교합니다.`,
-        line: 2
+        line: 3
       };
 
       if (arr[j - 1] > arr[j]) {
@@ -51,9 +52,15 @@ export function* insertionSort(input) {
           array: [...arr],
           marks: prefix(i + 1, { [j]: 'active', [j + 1]: 'swap' }),
           message: '앞쪽 값이 더 크므로 한 칸 앞으로 이동합니다.',
-          line: 3
+          line: 4
         };
       } else {
+        yield {
+          array: [...arr],
+          marks: prefix(i + 1, { [j - 1]: 'compare', [j]: 'active' }),
+          message: '앞쪽 값이 더 작거나 같으므로 멈춥니다.',
+          line: 6
+        };
         break;
       }
     }

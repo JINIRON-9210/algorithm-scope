@@ -1,10 +1,10 @@
 export const linearSearchCode = [
-  'for (let i = 0; i < arr.length; i += 1){',
-  '    if (arr[i] === target){',
-  '        return i;',
-  '    }',
-  '}',
-  'return -1;',
+  'for i in range(len(arr)):',
+  '    if arr[i] == target:',
+  '        return i',
+  '    else:',
+  '        pass',
+  'return -1',
 ]
 
 export function* linearSearch({ array, target }) {
@@ -23,6 +23,12 @@ export function* linearSearch({ array, target }) {
   for (let i = 0; i < n; i++) {
     yield {
       array: arr,
+      marks: checked(i),
+      message: `새로운 루프를 시작합니다.`,
+      line: 0
+    };
+    yield {
+      array: arr,
       marks: checked(i, { [i]: 'compare' }),
       message: `${i}번 값 ${arr[i]}, 찾는 값 ${target}를 비교합니다.`,
       line: 1
@@ -35,6 +41,13 @@ export function* linearSearch({ array, target }) {
         line: 2
       };
       return;
+    } else {
+      yield {
+        array: arr,
+        marks: checked(i, { [i]: 'compare' }),
+        message: `찾는 값이 아니므로 다음 칸으로 넘어갑니다.`,
+        line: 3
+      };
     }
   }
 

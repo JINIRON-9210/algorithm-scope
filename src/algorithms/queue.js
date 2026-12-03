@@ -1,10 +1,8 @@
 export const queueCode = [
-  'enqueue(value){',
-  '    q.push(value);',
-  '}',
-  'dequeue(){',
-  '    return q.shift();',
-  '}',
+  'def enqueue(value):',
+  '    q.append(value)',
+  'def dequeue():',
+  '    return q.pop(0)',
 ]
 
 export function* queue(ops) {
@@ -44,7 +42,7 @@ export function* queue(ops) {
         marks: { 0: 'pop' },
         ...fixed,
         message: `dequeue(): 맨 앞의 ${q[0]}을(를) 꺼냅니다. 가장 먼저 들어온 값이 가장 먼저 나갑니다.`,
-        line: 4
+        line: 3
       };
       q.shift();
       yield {
@@ -52,7 +50,7 @@ export function* queue(ops) {
         marks: frontMark(),
         ...fixed,
         message: q.length ? `나머지가 한 칸씩 앞으로 당겨지고, 이제 맨 앞은 ${q[0]}입니다.` : '큐가 비었습니다.',
-        line: 4
+        line: 3
       };
     }
   }

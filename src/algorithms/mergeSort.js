@@ -1,22 +1,19 @@
 export const mergeSortCode = [
-  'function mergeSort(lo, hi){',
-  '    if (lo >= hi) return;',
-  '    const mid = Math.floor((lo + hi) / 2);',
-  '    mergeSort(lo, mid);',
-  '    mergeSort(mid + 1, hi);',
-  '    merge(lo, mid, hi);',
-  '}',
-  'function merge(lo, mid, hi){',
-  '    let i = lo, j = mid + 1;',
-  '    while (i <= mid && j <= hi){',
-  '        if (arr[i] <= arr[j]){',
-  '            i += 1;',
-  '        } else {',
-  '            arr.splice(i, 0, arr.splice(j, 1)[0]);',
-  '            i += 1; mid += 1; j += 1;',
-  '        }',
-  '    }',
-  '}',
+  'def merge_sort(lo, hi):',
+  '    if lo >= hi:',
+  '        return',
+  '    mid = (lo + hi) // 2',
+  '    merge_sort(lo, mid)',
+  '    merge_sort(mid+1, hi)',
+  '    merge(lo, mid, hi)',
+  'def merge(lo, mid, hi):',
+  '    i, j = lo, mid+1',
+  '    while i <= mid and j <= hi:',
+  '        if arr[i] <= arr[j]:',
+  '            i += 1',
+  '        else:',
+  '            arr.insert(i, arr.pop(j))',
+  '            i, mid, j = i+1, mid+1, j+1',
 ]
 
 export function* mergeSort(input) {
@@ -44,7 +41,7 @@ export function* mergeSort(input) {
       array: [...arr],
       marks: focus(lo, hi),
       message: `${lo}~${hi}번 구간을 ${lo}~${mid}번 / ${mid + 1}~${hi}번으로 나눕니다.`,
-      line: 2
+      line: 3
     };
     yield* sort(lo, mid);
     yield* sort(mid + 1, hi);
@@ -55,6 +52,13 @@ export function* mergeSort(input) {
     let i = lo;
     let j = mid + 1;
 
+    yield {
+      array: [...arr],
+      marks: focus(lo, hi),
+      message: `${lo}~${mid}번, ${mid + 1}~${hi}번 묶음을 병합합니다.`,
+      line: 9
+    };
+
     while (i <= mid && j <= hi) {
       yield {
         array: [...arr],
@@ -64,6 +68,12 @@ export function* mergeSort(input) {
       };
 
       if (arr[i] <= arr[j]) {
+        yield {
+          array: [...arr],
+          marks: focus(lo, hi, { [i]: 'compare', [j]: 'compare' }),
+          message: `왼쪽 값이 더 작거나 같으므로 그대로 둡니다.`,
+          line: 11
+        };
         i++;
       } else {
         // 오른쪽 값을 꺼내 i번 자리에 끼우고, 사이 값들은 한 칸씩 뒤로
@@ -85,7 +95,7 @@ export function* mergeSort(input) {
       array: [...arr],
       marks: focus(lo, hi, range(lo, hi, 'sorted')),
       message: `${lo}~${hi}번 구간이 정렬된 하나의 묶음이 되었습니다.`,
-      line: 17
+      line: 6
     };
   }
 

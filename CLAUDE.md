@@ -21,13 +21,10 @@
 - 화면 표시는 src/components/Visualizer.jsx (모든 알고리즘 공용)
 - 참고 구현: src/algorithms/bubbleSort.js
 ## 코드 줄 강조 규칙
-- 스냅샷에는 줄 번호(line) 대신 단계 이름(step)을 넣는다. 예: step: 'loop' | 'compare' | 'swap' | 'skip'
-- 각 알고리즘 파일은 화면용 코드를 언어별로 export한다
-  - 형태: ○○Code = { js: { lines: [...], at: { 단계이름: 줄번호 } }, py: { lines: [...], at: {...} } }
-  - 줄 번호는 lines 배열 기준 0부터
-- 표기 스타일은 언어 안에서 11개 알고리즘 모두 통일 (들여쓰기 4칸)
-- 반복문이 새로 시작될 때 반복문 줄을 강조하는 yield를 넣는다
-- 조건이 거짓이라 건너뛰는 경우에도 yield를 넣는다
-  - JS: if 블록의 닫는 괄호 줄을 강조
-  - Python: else: 와 pass 를 넣고 else: 줄을 강조
-- 재귀가 필요한 알고리즘(병합, 퀵, 힙)은 함수 정의를 그대로 보여준다
+- 화면용 ○○Code는 파이썬 문법으로 작성 (실제 실행 코드는 JavaScript 그대로)
+- 모범답안: src/algorithms/bubbleSort.js 의 bubbleSortCode. 표기 스타일을 이것과 통일
+- 들여쓰기는 4칸
+- line은 ○○Code 배열의 번호(0부터)
+- 반복문이 새로 시작될 때 반복문 줄을 강조하는 yield를 넣기
+- 조건이 거짓이라 건너뛰는 경우, else: 와 pass 를 넣고 그 줄을 강조하는 yield를 넣기
+- 재귀가 필요한 알고리즘(병합, 퀵, 힙)은 def 함수 정의를 그대로 보여주기

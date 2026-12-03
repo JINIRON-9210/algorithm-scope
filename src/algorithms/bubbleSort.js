@@ -1,11 +1,10 @@
 export const bubbleSortCode = [
-  'for (let i = 0; i < arr.length; i += 1){',
-  '    for (let j = 0; j < arr.length-i-1; j += 1){',
-  '        if (arr[j] > arr[j+1]){',
-  '            [arr[j], arr[j+1]] = [arr[j+1], arr[j]];',
-  '        }',
-  '    }',
-  '}',
+  'for i in range(len(arr)):',
+  '    for j in range(len(arr)-i-1)',
+  '        if lst[j] > lst[j+1]:',
+  '            lst[j], lst[j+1] = lst[j+1], lst[j]',
+  '        else:',
+  '            pass',
 ]
 
 export function* bubbleSort(input) {

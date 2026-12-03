@@ -1,3 +1,24 @@
+export const mergeSortCode = [
+  'function mergeSort(lo, hi){',
+  '    if (lo >= hi) return;',
+  '    const mid = Math.floor((lo + hi) / 2);',
+  '    mergeSort(lo, mid);',
+  '    mergeSort(mid + 1, hi);',
+  '    merge(lo, mid, hi);',
+  '}',
+  'function merge(lo, mid, hi){',
+  '    let i = lo, j = mid + 1;',
+  '    while (i <= mid && j <= hi){',
+  '        if (arr[i] <= arr[j]){',
+  '            i += 1;',
+  '        } else {',
+  '            arr.splice(i, 0, arr.splice(j, 1)[0]);',
+  '            i += 1; mid += 1; j += 1;',
+  '        }',
+  '    }',
+  '}',
+]
+
 export function* mergeSort(input) {
   const arr = [...input];
   const n = arr.length;
@@ -23,6 +44,7 @@ export function* mergeSort(input) {
       array: [...arr],
       marks: focus(lo, hi),
       message: `${lo}~${hi}번 구간을 ${lo}~${mid}번 / ${mid + 1}~${hi}번으로 나눕니다.`,
+      line: 2
     };
     yield* sort(lo, mid);
     yield* sort(mid + 1, hi);
@@ -38,6 +60,7 @@ export function* mergeSort(input) {
         array: [...arr],
         marks: focus(lo, hi, { [i]: 'compare', [j]: 'compare' }),
         message: `왼쪽 묶음의 ${arr[i]}, 오른쪽 묶음의 ${arr[j]}를 비교합니다.`,
+        line: 10
       };
 
       if (arr[i] <= arr[j]) {
@@ -50,6 +73,7 @@ export function* mergeSort(input) {
           array: [...arr],
           marks: focus(lo, hi, { ...range(i + 1, j, 'active'), [i]: 'swap' }),
           message: `${value}이(가) 더 작으므로 앞으로 끼워 넣고, 주황색 값들은 한 칸씩 뒤로 밀립니다.`,
+          line: 13
         };
         i++;
         mid++;
@@ -61,6 +85,7 @@ export function* mergeSort(input) {
       array: [...arr],
       marks: focus(lo, hi, range(lo, hi, 'sorted')),
       message: `${lo}~${hi}번 구간이 정렬된 하나의 묶음이 되었습니다.`,
+      line: 17
     };
   }
 

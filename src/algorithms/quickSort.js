@@ -1,3 +1,20 @@
+export const quickSortCode = [
+  'function quickSort(lo, hi){',
+  '    if (lo >= hi) return;',
+  '    const pivot = arr[hi];',
+  '    let i = lo;',
+  '    for (let j = lo; j < hi; j += 1){',
+  '        if (arr[j] < pivot){',
+  '            [arr[i], arr[j]] = [arr[j], arr[i]];',
+  '            i += 1;',
+  '        }',
+  '    }',
+  '    [arr[i], arr[hi]] = [arr[hi], arr[i]];',
+  '    quickSort(lo, i - 1);',
+  '    quickSort(i + 1, hi);',
+  '}',
+]
+
 export function* quickSort(input) {
   const arr = [...input];
   const n = arr.length;
@@ -21,6 +38,7 @@ export function* quickSort(input) {
         array: [...arr],
         marks: focus(lo, hi),
         message: `값이 하나뿐인 구간이라 ${arr[lo]}은(는) 그대로 확정됩니다.`,
+        line: 1
       };
       return;
     }
@@ -30,6 +48,7 @@ export function* quickSort(input) {
       array: [...arr],
       marks: focus(lo, hi, { [hi]: 'pivot' }),
       message: `맨 끝 값 ${pivot}을(를) 기준(피벗)으로 정합니다.`,
+      line: 2
     };
 
     let i = lo;
@@ -38,6 +57,7 @@ export function* quickSort(input) {
         array: [...arr],
         marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'active', [j]: 'compare' }),
         message: `${arr[j]}, 피벗 ${pivot}을(를) 비교합니다.`,
+        line: 5
       };
       if (arr[j] < pivot) {
         if (i !== j) {
@@ -46,6 +66,7 @@ export function* quickSort(input) {
             array: [...arr],
             marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'swap', [j]: 'swap' }),
             message: `피벗보다 작은 ${arr[i]}을(를) 앞쪽으로 보냅니다.`,
+            line: 6
           };
         }
         i++;
@@ -58,6 +79,7 @@ export function* quickSort(input) {
       array: [...arr],
       marks: focus(lo, hi, { [i]: 'pivot' }),
       message: `피벗 ${pivot}이(가) ${i}번 자리로 확정됩니다. 왼쪽은 작은 값, 오른쪽은 큰 값입니다.`,
+      line: 10
     };
 
     yield* qs(lo, i - 1);

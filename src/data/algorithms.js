@@ -1,14 +1,14 @@
 import { bubbleSort, bubbleSortCode } from '../algorithms/bubbleSort'
 import { selectionSort, selectionSortCode } from '../algorithms/selectionSort'
-import { insertionSort } from '../algorithms/insertionSort'
-import { mergeSort } from '../algorithms/mergeSort'
-import { quickSort } from '../algorithms/quickSort'
-import { heapSort } from '../algorithms/heapSort'
-import { shellSort } from '../algorithms/shellSort'
-import { linearSearch } from '../algorithms/linearSearch'
-import { binarySearch } from '../algorithms/binarySearch'
-import { stack } from '../algorithms/stack'
-import { queue } from '../algorithms/queue'
+import { insertionSort, insertionSortCode } from '../algorithms/insertionSort'
+import { mergeSort, mergeSortCode } from '../algorithms/mergeSort'
+import { quickSort, quickSortCode } from '../algorithms/quickSort'
+import { heapSort, heapSortCode } from '../algorithms/heapSort'
+import { shellSort, shellSortCode } from '../algorithms/shellSort'
+import { linearSearch, linearSearchCode } from '../algorithms/linearSearch'
+import { binarySearch, binarySearchCode } from '../algorithms/binarySearch'
+import { stack, stackCode } from '../algorithms/stack'
+import { queue, queueCode } from '../algorithms/queue'
 
 export const randomArray = (n = 12, min = 10, max = 99) =>
   Array.from({ length: n }, () => Math.floor(Math.random() * (max - min + 1)) + min)
@@ -100,6 +100,7 @@ export const ALGORITHMS = [
     time: 'O(n²)',
     space: 'O(1)',
     run: insertionSort,
+    code: insertionSortCode,
     createInput: () => randomArray(12),
   },
   {
@@ -113,6 +114,7 @@ export const ALGORITHMS = [
     time: 'O(n log n)',
     space: 'O(n)',
     run: mergeSort,
+    code: mergeSortCode,
     createInput: () => randomArray(12),
   },
   {
@@ -126,6 +128,7 @@ export const ALGORITHMS = [
     time: 'O(n log n)',
     space: 'O(log n)',
     run: quickSort,
+    code: quickSortCode,
     createInput: () => randomArray(12),
   },
   {
@@ -139,6 +142,7 @@ export const ALGORITHMS = [
     time: 'O(n log n)',
     space: 'O(1)',
     run: heapSort,
+    code: heapSortCode,
     createInput: () => randomArray(12),
   },
   {
@@ -152,6 +156,7 @@ export const ALGORITHMS = [
     time: 'O(n^1.5)',
     space: 'O(1)',
     run: shellSort,
+    code: shellSortCode,
     createInput: () => randomArray(12),
   },
   {
@@ -165,6 +170,7 @@ export const ALGORITHMS = [
     time: 'O(n)',
     space: 'O(1)',
     run: linearSearch,
+    code: linearSearchCode,
     createInput: searchInput(false),
   },
   {
@@ -178,6 +184,7 @@ export const ALGORITHMS = [
     time: 'O(log n)',
     space: 'O(1)',
     run: binarySearch,
+    code: binarySearchCode,
     createInput: searchInput(true),
   },
   {
@@ -191,6 +198,7 @@ export const ALGORITHMS = [
     time: 'O(1)',
     space: 'O(n)',
     run: stack,
+    code: stackCode,
     createInput: () => randomStackOps(12),
   },
   {
@@ -204,6 +212,7 @@ export const ALGORITHMS = [
     time: 'O(1)',
     space: 'O(n)',
     run: queue,
+    code: queueCode,
     createInput: () => randomStackOps(12),
   },
 ]

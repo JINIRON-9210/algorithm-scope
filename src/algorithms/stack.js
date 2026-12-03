@@ -1,3 +1,12 @@
+export const stackCode = [
+  'push(value){',
+  '    st.push(value);',
+  '}',
+  'pop(){',
+  '    return st.pop();',
+  '}',
+]
+
 export function* stack(ops) {
   const st = [];
 
@@ -27,6 +36,7 @@ export function* stack(ops) {
         marks: { [st.length - 1]: 'push' },
         ...fixed,
         message: `push(${op.value}): 맨 위에 ${op.value}을(를) 올립니다.`,
+        line: 1
       };
     } else {
       yield {
@@ -34,6 +44,7 @@ export function* stack(ops) {
         marks: { [st.length - 1]: 'pop' },
         ...fixed,
         message: `pop(): 맨 위의 ${st[st.length - 1]}을(를) 꺼냅니다. 가장 나중에 들어온 값이 가장 먼저 나갑니다.`,
+        line: 4
       };
       st.pop();
       yield {
@@ -41,6 +52,7 @@ export function* stack(ops) {
         marks: topMark(),
         ...fixed,
         message: st.length ? `이제 맨 위는 ${st[st.length - 1]}입니다.` : '스택이 비었습니다.',
+        line: 4
       };
     }
   }

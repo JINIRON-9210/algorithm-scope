@@ -1,5 +1,5 @@
 import { bubbleSort, bubbleSortCode } from '../algorithms/bubbleSort'
-import { selectionSort } from '../algorithms/selectionSort'
+import { selectionSort, selectionSortCode } from '../algorithms/selectionSort'
 import { insertionSort } from '../algorithms/insertionSort'
 import { mergeSort } from '../algorithms/mergeSort'
 import { quickSort } from '../algorithms/quickSort'
@@ -86,6 +86,7 @@ export const ALGORITHMS = [
     time: 'O(n²)',
     space: 'O(1)',
     run: selectionSort,
+    code: selectionSortCode,
     createInput: () => randomArray(12),
   },
   {

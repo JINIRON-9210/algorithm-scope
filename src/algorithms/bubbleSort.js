@@ -22,6 +22,12 @@ export function* bubbleSort(input) {
   yield { array: [...arr], marks: withSorted(), message: '버블 정렬을 시작합니다.' };
 
   for (let i = n - 1; i > 0; i--) {
+    yield {
+      array: [...arr],
+      marks: withSorted(),
+      message: `새로운 루프를 시작합니다.`,
+      line: 0
+    };
     for (let j = 0; j < i; j++) {
       yield {
         array: [...arr],
@@ -37,6 +43,14 @@ export function* bubbleSort(input) {
           marks: withSorted({ [j]: 'swap', [j + 1]: 'swap' }),
           message: `앞쪽이 더 크므로 자리를 바꿉니다.`,
           line: 3
+        };
+      }
+      else{
+        yield{
+          array: [...arr],
+          marks: withSorted({ [j]: 'swap', [j + 1]: 'swap' }),
+          message: `뒤쪽이 더 크므로 건너뜁니다.`,
+          line: 4
         };
       }
     }

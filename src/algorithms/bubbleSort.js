@@ -1,3 +1,13 @@
+export const bubbleSortCode = [
+  'for (let i = 0; i < arr.length; i += 1){',
+  '    for (let j = 0; j < arr.length-i-1; j += 1){',
+  '        if (arr[j] > arr[j+1]){',
+  '            [arr[j], arr[j+1]] = [arr[j+1], arr[j]];',
+  '        }',
+  '    }',
+  '}',
+]
+
 export function* bubbleSort(input) {
   const arr = [...input];
   const n = arr.length;
@@ -17,6 +27,7 @@ export function* bubbleSort(input) {
         array: [...arr],
         marks: withSorted({ [j]: 'compare', [j + 1]: 'compare' }),
         message: `${arr[j]}, ${arr[j + 1]}를 비교합니다.`,
+        line: 2
       };
 
       if (arr[j] > arr[j + 1]) {
@@ -25,6 +36,7 @@ export function* bubbleSort(input) {
           array: [...arr],
           marks: withSorted({ [j]: 'swap', [j + 1]: 'swap' }),
           message: `앞쪽이 더 크므로 자리를 바꿉니다.`,
+          line: 3
         };
       }
     }

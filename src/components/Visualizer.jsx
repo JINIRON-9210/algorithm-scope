@@ -1,89 +1,91 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from "react";
 
 const COLORS = {
-  default: '#3b82f6',
-  compare: '#facc15',
-  swap: '#b61010',
-  sorted: '#94a3b8',
-  pivot: '#a855f7',
-  found: '#22c55e',
-  active: '#ee883e',
-  dim: '#e2e8f0',
-  min: '#06b6d4',
-  push: '#22c55e',
-  pop: '#b61010',
-  top: '#ee883e',
-  front: '#ee883e', 
-}
+  default: "#3b82f6",
+  compare: "#facc15",
+  swap: "#b61010",
+  sorted: "#94a3b8",
+  pivot: "#a855f7",
+  found: "#22c55e",
+  active: "#ee883e",
+  dim: "#e2e8f0",
+  min: "#06b6d4",
+  push: "#22c55e",
+  pop: "#b61010",
+  top: "#ee883e",
+  front: "#ee883e",
+};
 
 const LABELS = {
-  compare: '비교 중',
-  swap: '교환',
-  sorted: '정렬 완료',
-  pivot: '기준(피벗)',
-  found: '찾음',
-  active: '현재 위치',
-  dim: '탐색 제외',
-  min: '최솟값 후보',
-  push: '들어온 값',
-  pop: '나갈 값',
-  top: '맨 위(top)',
-  front: '맨 앞(front)',
-}
+  compare: "비교 중",
+  swap: "교환",
+  sorted: "정렬 완료",
+  pivot: "기준(피벗)",
+  found: "찾음",
+  active: "현재 위치",
+  dim: "탐색 제외",
+  min: "최솟값 후보",
+  push: "들어온 값",
+  pop: "나갈 값",
+  top: "맨 위(top)",
+  front: "맨 앞(front)",
+};
 
-const SPEEDS = [0.2, 0.5, 1, 2, 4, 8]
+const SPEEDS = [0.2, 0.5, 1, 2, 4, 8];
 
-export default function Visualizer({ algorithm, input }) {
-  const steps = useMemo(() => [...algorithm(input)], [algorithm, input])
-  const [idx, setIdx] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const [speed, setSpeed] = useState(1)
+export default function Visualizer({ algorithm, code, input }) {
+  const steps = useMemo(() => [...algorithm(input)], [algorithm, input]);
+  const [idx, setIdx] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
 
-  const last = steps.length - 1
-  const atEnd = idx >= last
-  const isPlaying = playing && !atEnd
-  const step = steps[idx]
+  const last = steps.length - 1;
+  const atEnd = idx >= last;
+  const isPlaying = playing && !atEnd;
+  const step = steps[idx];
 
   // 자동 재생: isPlaying이면 일정 시간마다 idx를 1씩 올림
   useEffect(() => {
-    if (!isPlaying) return
-    const timer = setTimeout(() => setIdx((i) => i + 1), 500 / speed)
-    return () => clearTimeout(timer)
-  }, [isPlaying, idx, speed])
+    if (!isPlaying) return;
+    const timer = setTimeout(() => setIdx((i) => i + 1), 500 / speed);
+    return () => clearTimeout(timer);
+  }, [isPlaying, idx, speed]);
 
   const togglePlay = () => {
     if (atEnd) {
-      setIdx(0)
-      setPlaying(true)
+      setIdx(0);
+      setPlaying(true);
     } else {
-      setPlaying((p) => !p)
+      setPlaying((p) => !p);
     }
-  }
+  };
 
   const go = (i) => {
-    setPlaying(false)
-    setIdx(Math.max(0, Math.min(last, i)))
-  }
+    setPlaying(false);
+    setIdx(Math.max(0, Math.min(last, i)));
+  };
 
   // 이 알고리즘에서 실제로 쓰인 색상만 범례로 표시
   const usedMarks = useMemo(() => {
-    const set = new Set()
-    steps.forEach((s) => Object.values(s.marks || {}).forEach((m) => set.add(m)))
-    return [...set]
-  }, [steps])
+    const set = new Set();
+    steps.forEach((s) =>
+      Object.values(s.marks || {}).forEach((m) => set.add(m)),
+    );
+    return [...set];
+  }, [steps]);
 
-  const n = Math.max(step.array.length, step.slots || 0, 1)
-  const maxVal = step.maxValue || Math.max(...step.array, 1)
-  const W = 600
-  const H = 260
-  const barW = W / n
+  const n = Math.max(step.array.length, step.slots || 0, 1);
+  const maxVal = step.maxValue || Math.max(...step.array, 1);
+  const W = 600;
+  const H = 260;
+  const barW = W / n;
 
   return (
     <div className="bg-white rounded-xl shadow p-4 md:p-6">
       <svg viewBox={`0 0 ${W} ${H + 20}`} className="w-full">
         {step.array.map((v, i) => {
-          const h = (v / maxVal) * (H - 20)
-          const mark = step.marks?.[i] || 'default'
+          const h = (v / maxVal) * (H - 20);
+          const mark = step.marks?.[i] || "default";
           return (
             <g key={i}>
               <rect
@@ -106,10 +108,21 @@ export default function Visualizer({ algorithm, input }) {
                 </text>
               )}
             </g>
-          )
+          );
         })}
       </svg>
-
+      {code && (
+        <pre className="mt-4 rounded-lg bg-slate-900 p-4 text-sm text-slate-200 overflow-x-auto">
+          {code.map((text, i) => (
+            <div
+              key={i}
+              className={i === step.line ? "bg-yellow-400/30 text-white" : ""}
+            >
+              {text}
+            </div>
+          ))}
+        </pre>
+      )}
       <p className="mt-3 min-h-6 text-center text-slate-700">{step.message}</p>
 
       <input
@@ -122,19 +135,37 @@ export default function Visualizer({ algorithm, input }) {
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <button className="px-3 py-2 rounded bg-slate-200" onClick={() => go(0)}>⏮ 처음</button>
-        <button className="px-3 py-2 rounded bg-slate-200" onClick={() => go(idx - 1)}>◀ 이전</button>
-        <button className="px-4 py-2 rounded bg-blue-600 text-white w-24" onClick={togglePlay}>
-          {isPlaying ? '⏸ 정지' : atEnd ? '↻ 다시' : '▶ 재생'}
+        <button
+          className="px-3 py-2 rounded bg-slate-200"
+          onClick={() => go(0)}
+        >
+          ⏮ 처음
         </button>
-        <button className="px-3 py-2 rounded bg-slate-200" onClick={() => go(idx + 1)}>다음 ▶</button>
+        <button
+          className="px-3 py-2 rounded bg-slate-200"
+          onClick={() => go(idx - 1)}
+        >
+          ◀ 이전
+        </button>
+        <button
+          className="px-4 py-2 rounded bg-blue-600 text-white w-24"
+          onClick={togglePlay}
+        >
+          {isPlaying ? "⏸ 정지" : atEnd ? "↻ 다시" : "▶ 재생"}
+        </button>
+        <button
+          className="px-3 py-2 rounded bg-slate-200"
+          onClick={() => go(idx + 1)}
+        >
+          다음 ▶
+        </button>
 
         <div className="ml-auto flex items-center gap-1">
           {SPEEDS.map((s) => (
             <button
               key={s}
               onClick={() => setSpeed(s)}
-              className={`px-2 py-1 rounded text-sm ${speed === s ? 'bg-slate-800 text-white' : 'bg-slate-100'}`}
+              className={`px-2 py-1 rounded text-sm ${speed === s ? "bg-slate-800 text-white" : "bg-slate-100"}`}
             >
               {s}x
             </button>
@@ -143,14 +174,19 @@ export default function Visualizer({ algorithm, input }) {
       </div>
 
       <div className="mt-3 flex flex-wrap gap-3 text-sm text-slate-600">
-        <span>{idx + 1} / {steps.length} 단계</span>
+        <span>
+          {idx + 1} / {steps.length} 단계
+        </span>
         {usedMarks.map((m) => (
           <span key={m} className="flex items-center gap-1">
-            <span className="inline-block w-3 h-3 rounded-sm" style={{ background: COLORS[m] }} />
+            <span
+              className="inline-block w-3 h-3 rounded-sm"
+              style={{ background: COLORS[m] }}
+            />
             {LABELS[m]}
           </span>
         ))}
       </div>
     </div>
-  )
+  );
 }

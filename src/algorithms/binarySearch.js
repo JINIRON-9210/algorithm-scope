@@ -63,6 +63,13 @@ export function* binarySearch({ array, target }) {
       return;
     }
 
+    yield {
+      array: arr,
+      marks: range(lo, hi, { [mid]: 'compare' }),
+      message: `${arr[mid]}이(가) ${target}보다 작은지 비교합니다.`,
+      line: 5
+    };
+
     if (arr[mid] < target) {
       yield {
         array: arr,

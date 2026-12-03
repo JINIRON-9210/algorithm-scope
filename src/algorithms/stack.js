@@ -50,7 +50,6 @@ export function* stack(ops) {
         marks: topMark(),
         ...fixed,
         message: st.length ? `이제 맨 위는 ${st[st.length - 1]}입니다.` : '스택이 비었습니다.',
-        line: 3
       };
     }
   }

@@ -86,7 +86,6 @@ export function* heapSort(input) {
     array: [...arr],
     marks: { 0: 'active' },
     message: `최대 힙이 완성되었습니다. 맨 앞의 ${arr[0]}이(가) 가장 큰 값입니다.`,
-    line: 10
   };
 
   for (let end = n - 1; end > 0; end--) {

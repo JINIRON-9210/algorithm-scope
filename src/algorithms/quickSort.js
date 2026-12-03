@@ -74,6 +74,13 @@ export function* quickSort(input) {
             message: `피벗보다 작은 ${arr[i]}을(를) 앞쪽으로 보냅니다.`,
             line: 7
           };
+        } else {
+          yield {
+            array: [...arr],
+            marks: focus(lo, hi, { [hi]: 'pivot', [j]: 'active' }),
+            message: `피벗보다 작고 이미 앞쪽에 있으므로 그대로 둡니다.`,
+            line: 8
+          };
         }
         i++;
       } else {

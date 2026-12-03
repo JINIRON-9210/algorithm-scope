@@ -46,6 +46,12 @@ export function* binarySearch({ array, target }) {
       message: `${lo}~${hi}번의 가운데인 ${mid}번 값 ${arr[mid]}를 확인합니다.`,
       line: 2
     };
+    yield {
+      array: arr,
+      marks: range(lo, hi, { [mid]: 'compare' }),
+      message: `${arr[mid]}, 찾는 값 ${target}를 비교합니다.`,
+      line: 3
+    };
 
     if (arr[mid] === target) {
       yield {

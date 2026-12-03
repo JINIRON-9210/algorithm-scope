@@ -50,7 +50,6 @@ export function* queue(ops) {
         marks: frontMark(),
         ...fixed,
         message: q.length ? `나머지가 한 칸씩 앞으로 당겨지고, 이제 맨 앞은 ${q[0]}입니다.` : '큐가 비었습니다.',
-        line: 3
       };
     }
   }

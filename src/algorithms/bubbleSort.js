@@ -1,8 +1,8 @@
 export const bubbleSortCode = [
   'for i in range(len(arr)):',
-  '    for j in range(len(arr)-i-1)',
-  '        if lst[j] > lst[j+1]:',
-  '            lst[j], lst[j+1] = lst[j+1], lst[j]',
+  '    for j in range(len(arr)-i-1):',
+  '        if arr[j] > arr[j+1]:',
+  '            arr[j], arr[j+1] = arr[j+1], arr[j]',
   '        else:',
   '            pass',
 ]
@@ -47,7 +47,7 @@ export function* bubbleSort(input) {
       else{
         yield{
           array: [...arr],
-          marks: withSorted({ [j]: 'swap', [j + 1]: 'swap' }),
+          marks: withSorted({ [j]: 'compare', [j + 1]: 'compare' }),
           message: `뒤쪽이 더 크므로 건너뜁니다.`,
           line: 4
         };

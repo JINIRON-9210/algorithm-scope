@@ -10,20 +10,21 @@ import {
 import { assignBarIds } from "../utils/barIds";
 
 const COLORS = {
-  default: "#3b82f6",
+  default: "#0062ff",
   compare: "#facc15",
   swap: "#b61010",
   sorted: "#7c8188",
-  pivot: "#a855f7",
-  found: "#22c55e",
-  active: "#ee883e",
-  dim: "#e2e8f0",
+  pivot: "#a341ff",
+  found: "#00b643",
+  active: "#8cff4a",
+  dim: "#eff1f4",
   min: "#06b6d4",
-  push: "#22c55e",
+  push: "#00b643",
   pop: "#b61010",
   top: "#ee883e",
   front: "#ee883e",
   partial: "#b6bdc4",
+  shift: "#ee883e"
 };
 
 const LABELS = {
@@ -40,6 +41,7 @@ const LABELS = {
   top: "맨 위(top)",
   front: "맨 앞(front)",
   partial: "임시 정렬",
+  shift: "한 칸 밀림"
 };
 
 export default function Visualizer({ algorithm, code, input }) {

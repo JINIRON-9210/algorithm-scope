@@ -81,7 +81,7 @@ export function* mergeSort(input) {
         arr.splice(i, 0, value);
         yield {
           array: [...arr],
-          marks: focus(lo, hi, { ...range(i + 1, j, 'active'), [i]: 'swap' }),
+          marks: focus(lo, hi, { ...range(i + 1, j, 'shift'), [i]: 'swap' }),
           message: `${value}이(가) 더 작으므로 앞으로 끼워 넣고, 주황색 값들은 한 칸씩 뒤로 밀립니다.`,
           line: 13
         };
@@ -93,7 +93,7 @@ export function* mergeSort(input) {
 
     yield {
       array: [...arr],
-      marks: focus(lo, hi, range(lo, hi, 'sorted')),
+      marks: focus(lo, hi, range(lo, hi, 'partial')),
       message: `${lo}~${hi}번 구간이 정렬된 하나의 묶음이 되었습니다.`,
       line: 6
     };

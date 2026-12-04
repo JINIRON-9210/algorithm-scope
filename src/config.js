@@ -43,3 +43,6 @@ export const ANIM_DURATION = 250
 
 // 한 단계 시간 중 움직임이 차지할 수 있는 최대 비율 (0~1 비율)
 export const ANIM_MAX_RATIO = 0.8
+
+// 코드 보기를 접고 펼 때 걸리는 시간 (ms)
+export const CODE_TOGGLE_DURATION = 250

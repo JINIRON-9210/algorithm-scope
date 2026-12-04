@@ -7,6 +7,7 @@ import {
   ANIM_DURATION,
   ANIM_MAX_RATIO,
   BRAND_COLOR,
+  CODE_TOGGLE_DURATION,
 } from "../config";
 import { assignBarIds } from "../utils/barIds";
 
@@ -167,7 +168,15 @@ export default function Visualizer({ algorithm, code, input }) {
         })}
       </svg>
       {code && (
-        <div className="relative mt-4 rounded-lg bg-slate-900 text-sm text-slate-200">
+        // 접힌 높이(min-h-9 = 36px)는 예전 빈 줄과 같음: py-2 위아래 8px + text-sm 한 줄 20px
+        <div
+          className="relative mt-4 grid min-h-9 rounded-lg bg-slate-900 text-sm text-slate-200"
+          style={{
+            // 0fr ↔ 1fr 로 높이를 바꿔 auto 높이에서도 부드럽게 열고 닫음
+            gridTemplateRows: showCode ? "1fr" : "0fr",
+            transition: `grid-template-rows ${CODE_TOGGLE_DURATION}ms ease`,
+          }}
+        >
           <button
             onClick={() => setShowCode((s) => !s)}
             className="absolute top-2 right-4 text-slate-400 hover:text-white"
@@ -175,7 +184,8 @@ export default function Visualizer({ algorithm, code, input }) {
             {showCode ? "▼ 접기" : "▶ 펼치기"}
           </button>
 
-          {showCode ? (
+          {/* 접혀 있어도 코드는 그려 두고, 이 칸의 높이만 0으로 줄여서 가림 */}
+          <div className="overflow-hidden" inert={!showCode}>
             <pre className="px-4 pt-2 pb-4 overflow-x-auto">
               {code.map((text, i) => (
                 <div
@@ -188,9 +198,7 @@ export default function Visualizer({ algorithm, code, input }) {
                 </div>
               ))}
             </pre>
-          ) : (
-            <div className="py-2">&nbsp;</div>
-          )}
+          </div>
         </div>
       )}
       <p className="mt-3 min-h-6 text-center text-slate-700">{step.message}</p>

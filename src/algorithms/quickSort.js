@@ -54,7 +54,13 @@ export function* quickSort(input) {
     let i = lo;
     yield {
       array: [...arr],
-      marks: focus(lo, hi, { [hi]: 'pivot' }),
+      marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'next' }),
+      message: `작은 값이 들어갈 자리를 구간 맨 앞(${lo}번)으로 정합니다.`,
+      line: 4
+    };
+    yield {
+      array: [...arr],
+      marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'next' }),
       message: `새로운 루프를 시작합니다.`,
       line: 5
     };

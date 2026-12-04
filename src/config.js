@@ -30,3 +30,11 @@ export const LOGO_FONT_SIZE = 25
 
 // 알고리즘 페이지 본문의 최대 폭 (px)
 export const PAGE_MAX_WIDTH = 800
+
+// ===== 애니메이션 =====
+
+// 1배속일 때 막대가 움직이는 시간 (ms, 배속이 빨라지면 같은 비율로 짧아짐)
+export const ANIM_DURATION = 250
+
+// 한 단계 시간 중 움직임이 차지할 수 있는 최대 비율 (0~1 비율)
+export const ANIM_MAX_RATIO = 0.8

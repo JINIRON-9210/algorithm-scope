@@ -4,7 +4,10 @@ import {
   SPEEDS,
   CHART_HEIGHT,
   BAR_WIDTH_RATIO,
+  ANIM_DURATION,
+  ANIM_MAX_RATIO,
 } from "../config";
+import { assignBarIds } from "../utils/barIds";
 
 const COLORS = {
   default: "#3b82f6",
@@ -38,10 +41,16 @@ const LABELS = {
 };
 
 export default function Visualizer({ algorithm, code, input }) {
-  const steps = useMemo(() => [...algorithm(input)], [algorithm, input]);
+  // 단계 목록과 막대 id는 입력이 바뀔 때 한 번만 계산
+  const { steps, barIds } = useMemo(() => {
+    const steps = [...algorithm(input)];
+    return { steps, barIds: assignBarIds(steps.map((s) => s.array)) };
+  }, [algorithm, input]);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  // 한 칸 앞으로 갈 때만 막대를 움직이고, 건너뛸 때는 바로 바꿈
+  const [animate, setAnimate] = useState(false);
 
   const last = steps.length - 1;
   const atEnd = idx >= last;
@@ -51,12 +60,16 @@ export default function Visualizer({ algorithm, code, input }) {
   // 자동 재생: isPlaying이면 일정 시간마다 idx를 1씩 올림
   useEffect(() => {
     if (!isPlaying) return;
-    const timer = setTimeout(() => setIdx((i) => i + 1), PLAY_INTERVAL / speed);
+    const timer = setTimeout(() => {
+      setAnimate(true);
+      setIdx((i) => i + 1);
+    }, PLAY_INTERVAL / speed);
     return () => clearTimeout(timer);
   }, [isPlaying, idx, speed]);
 
   const togglePlay = () => {
     if (atEnd) {
+      setAnimate(false);
       setIdx(0);
       setPlaying(true);
     } else {
@@ -66,6 +79,7 @@ export default function Visualizer({ algorithm, code, input }) {
 
   const go = (i) => {
     setPlaying(false);
+    setAnimate(i === idx + 1);
     setIdx(Math.max(0, Math.min(last, i)));
   };
 
@@ -86,26 +100,44 @@ export default function Visualizer({ algorithm, code, input }) {
   // 막대 굵기와, 막대를 칸 가운데에 두기 위한 왼쪽 여백
   const barThick = barW * BAR_WIDTH_RATIO;
   const barGap = (barW * (1 - BAR_WIDTH_RATIO)) / 2;
+  const maxH = H - 20; // 가장 큰 값의 막대 높이 (위쪽 20은 여백)
+
+  // 움직임 시간: 배속에 맞춰 줄고, 한 단계 시간보다 항상 짧게
+  const stepTime = PLAY_INTERVAL / speed;
+  const animTime = Math.min(ANIM_DURATION / speed, stepTime * ANIM_MAX_RATIO);
+  const transition = animate ? `transform ${animTime}ms ease-out` : "none";
+
+  // id 순으로 정렬해서 그림 → DOM 순서가 바뀌지 않아 transition이 끊기지 않음
+  const bars = step.array
+    .map((v, i) => ({ id: barIds[idx][i], v, i, mark: step.marks?.[i] || "default" }))
+    .sort((a, b) => a.id - b.id);
 
   return (
     <div className="bg-white rounded-xl shadow p-4 md:p-6">
       <svg viewBox={`0 0 ${W} ${H + 20}`} className="w-full">
-        {step.array.map((v, i) => {
-          const h = (v / maxVal) * (H - 20);
-          const mark = step.marks?.[i] || "default";
+        {bars.map(({ id, v, i, mark }) => {
+          const h = (v / maxVal) * maxH;
           return (
-            <g key={i}>
+            // 위치는 translateX로 이동 (SVG x 속성은 transition이 안 되는 브라우저가 있음)
+            <g key={id} style={{ transform: `translateX(${i * barW}px)`, transition }}>
+              {/* 최대 높이로 그린 뒤 scaleY로 줄임 (height 속성도 같은 이유) */}
               <rect
-                x={i * barW + barGap}
-                y={H - h}
+                x={barGap}
+                y={H - maxH}
                 width={barThick}
-                height={h}
+                height={maxH}
                 rx={3}
                 fill={COLORS[mark]}
+                style={{
+                  transform: `scaleY(${h / maxH})`,
+                  transformOrigin: "bottom",
+                  transformBox: "fill-box",
+                  transition,
+                }}
               />
               {n <= 20 && (
                 <text
-                  x={i * barW + barW / 2}
+                  x={barW / 2}
                   y={H + 15}
                   textAnchor="middle"
                   fontSize="12"

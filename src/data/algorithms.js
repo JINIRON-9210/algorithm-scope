@@ -10,7 +10,7 @@ import { binarySearch, binarySearchCode } from '../algorithms/binarySearch'
 import { stack, stackCode } from '../algorithms/stack'
 import { queue, queueCode } from '../algorithms/queue'
 
-export const randomArray = (n = 12, min = 10, max = 99) =>
+export const randomArray = (n = 12, min = 5, max = 50) =>
   Array.from({ length: n }, () => Math.floor(Math.random() * (max - min + 1)) + min)
 
 // 중복 없는 값 n개 (이진 탐색은 정렬된 상태로)
@@ -27,7 +27,7 @@ export const uniqueArray = (n = 12) => {
 const pickTarget = (array) => {
   if (Math.random() < 0.8) return array[Math.floor(Math.random() * array.length)]
   let t
-  do t = Math.floor(Math.random() * 90) + 10
+  do t = Math.floor(Math.random() * 46) + 5
   while (array.includes(t))
   return t
 }
@@ -44,7 +44,7 @@ export const randomStackOps = (count = 12) => {
   let size = 0
   for (let i = 0; i < count; i++) {
     if (size === 0 || Math.random() < 0.6) {
-      ops.push({ type: 'push', value: Math.floor(Math.random() * 90) + 10 })
+      ops.push({ type: 'push', value: Math.floor(Math.random() * 46) + 5 })
       size++
     } else {
       ops.push({ type: 'pop' })

@@ -20,7 +20,7 @@ function App() {
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-          <a href="#/" className="text-xl font-bold">
+          <a href="#/" className="text-2xl font-bold">
             Algorithm<span className="text-blue-600">Scope</span>
           </a>
           <span className="hidden sm:block text-sm text-slate-500">눈으로 배우는 알고리즘·자료구조</span>

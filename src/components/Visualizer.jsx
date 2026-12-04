@@ -77,7 +77,7 @@ export default function Visualizer({ algorithm, code, input }) {
   const n = Math.max(step.array.length, step.slots || 0, 1);
   const maxVal = step.maxValue || Math.max(...step.array, 1);
   const W = 600;
-  const H = 260;
+  const H = 200;
   const barW = W / n;
 
   return (

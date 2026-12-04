@@ -24,7 +24,7 @@ export default function AlgorithmPage({ id }) {
   }
 
   return (
-    <div>
+    <div className="max-w-[800px] mx-auto">
       <a href="#/" className="text-sm text-slate-500 hover:text-blue-600">← 목록으로</a>
 
       <div className="mt-3 mb-4 flex flex-wrap items-end justify-between gap-2">

@@ -1,4 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import {
+  PLAY_INTERVAL,
+  SPEEDS,
+  CHART_HEIGHT,
+  BAR_WIDTH_RATIO,
+} from "../config";
 
 const COLORS = {
   default: "#3b82f6",
@@ -31,8 +37,6 @@ const LABELS = {
   front: "맨 앞(front)",
 };
 
-const SPEEDS = [0.2, 0.5, 1, 2, 4, 8];
-
 export default function Visualizer({ algorithm, code, input }) {
   const steps = useMemo(() => [...algorithm(input)], [algorithm, input]);
   const [idx, setIdx] = useState(0);
@@ -47,7 +51,7 @@ export default function Visualizer({ algorithm, code, input }) {
   // 자동 재생: isPlaying이면 일정 시간마다 idx를 1씩 올림
   useEffect(() => {
     if (!isPlaying) return;
-    const timer = setTimeout(() => setIdx((i) => i + 1), 500 / speed);
+    const timer = setTimeout(() => setIdx((i) => i + 1), PLAY_INTERVAL / speed);
     return () => clearTimeout(timer);
   }, [isPlaying, idx, speed]);
 
@@ -77,8 +81,11 @@ export default function Visualizer({ algorithm, code, input }) {
   const n = Math.max(step.array.length, step.slots || 0, 1);
   const maxVal = step.maxValue || Math.max(...step.array, 1);
   const W = 600;
-  const H = 200;
+  const H = CHART_HEIGHT;
   const barW = W / n;
+  // 막대 굵기와, 막대를 칸 가운데에 두기 위한 왼쪽 여백
+  const barThick = barW * BAR_WIDTH_RATIO;
+  const barGap = (barW * (1 - BAR_WIDTH_RATIO)) / 2;
 
   return (
     <div className="bg-white rounded-xl shadow p-4 md:p-6">
@@ -89,9 +96,9 @@ export default function Visualizer({ algorithm, code, input }) {
           return (
             <g key={i}>
               <rect
-                x={i * barW + barW * 0.1}
+                x={i * barW + barGap}
                 y={H - h}
-                width={barW * 0.8}
+                width={barThick}
                 height={h}
                 rx={3}
                 fill={COLORS[mark]}

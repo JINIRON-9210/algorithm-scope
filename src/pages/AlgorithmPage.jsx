@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Visualizer from '../components/Visualizer'
 import { ALGORITHMS, CATEGORIES } from '../data/algorithms'
+import { PAGE_MAX_WIDTH } from '../config'
 
 export default function AlgorithmPage({ id }) {
   const algo = ALGORITHMS.find((a) => a.id === id)
@@ -24,7 +25,7 @@ export default function AlgorithmPage({ id }) {
   }
 
   return (
-    <div className="max-w-[800px] mx-auto">
+    <div className="mx-auto" style={{ maxWidth: PAGE_MAX_WIDTH }}>
       <a href="#/" className="text-sm text-slate-500 hover:text-blue-600">← 목록으로</a>
 
       <div className="mt-3 mb-4 flex flex-wrap items-end justify-between gap-2">

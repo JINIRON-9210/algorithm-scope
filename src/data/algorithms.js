@@ -9,13 +9,17 @@ import { linearSearch, linearSearchCode } from '../algorithms/linearSearch'
 import { binarySearch, binarySearchCode } from '../algorithms/binarySearch'
 import { stack, stackCode } from '../algorithms/stack'
 import { queue, queueCode } from '../algorithms/queue'
+import { VALUE_MIN, VALUE_MAX, ARRAY_SIZE } from '../config'
 
-export const randomArray = (n = 12, min = 5, max = 50) =>
+// VALUE_MIN ~ VALUE_MAX 사이의 정수 하나
+const randomValue = () => Math.floor(Math.random() * (VALUE_MAX - VALUE_MIN + 1)) + VALUE_MIN
+
+export const randomArray = (n = ARRAY_SIZE, min = VALUE_MIN, max = VALUE_MAX) =>
   Array.from({ length: n }, () => Math.floor(Math.random() * (max - min + 1)) + min)
 
 // 중복 없는 값 n개 (이진 탐색은 정렬된 상태로)
-export const uniqueArray = (n = 12) => {
-  const pool = Array.from({ length: 90 }, (_, i) => i + 10)
+export const uniqueArray = (n = ARRAY_SIZE) => {
+  const pool = Array.from({ length: VALUE_MAX - VALUE_MIN + 1 }, (_, i) => i + VALUE_MIN)
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[pool[i], pool[j]] = [pool[j], pool[i]]
@@ -27,24 +31,24 @@ export const uniqueArray = (n = 12) => {
 const pickTarget = (array) => {
   if (Math.random() < 0.8) return array[Math.floor(Math.random() * array.length)]
   let t
-  do t = Math.floor(Math.random() * 46) + 5
+  do t = randomValue()
   while (array.includes(t))
   return t
 }
 
 export const searchInput = (sorted) => () => {
-  const array = uniqueArray(12)
+  const array = uniqueArray(ARRAY_SIZE)
   if (sorted) array.sort((a, b) => a - b)
   return { array, target: pickTarget(array) }
 }
 
 // push/pop 연산 순서를 무작위로 생성 (비어 있을 땐 항상 push)
-export const randomStackOps = (count = 12) => {
+export const randomStackOps = (count = ARRAY_SIZE) => {
   const ops = []
   let size = 0
   for (let i = 0; i < count; i++) {
     if (size === 0 || Math.random() < 0.6) {
-      ops.push({ type: 'push', value: Math.floor(Math.random() * 46) + 5 })
+      ops.push({ type: 'push', value: randomValue() })
       size++
     } else {
       ops.push({ type: 'pop' })
@@ -73,7 +77,7 @@ export const ALGORITHMS = [
     space: 'O(1)',
     run: bubbleSort,
     code: bubbleSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'selection-sort',
@@ -87,7 +91,7 @@ export const ALGORITHMS = [
     space: 'O(1)',
     run: selectionSort,
     code: selectionSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'insertion-sort',
@@ -101,7 +105,7 @@ export const ALGORITHMS = [
     space: 'O(1)',
     run: insertionSort,
     code: insertionSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'merge-sort',
@@ -115,7 +119,7 @@ export const ALGORITHMS = [
     space: 'O(n)',
     run: mergeSort,
     code: mergeSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'quick-sort',
@@ -129,7 +133,7 @@ export const ALGORITHMS = [
     space: 'O(log n)',
     run: quickSort,
     code: quickSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'heap-sort',
@@ -143,7 +147,7 @@ export const ALGORITHMS = [
     space: 'O(1)',
     run: heapSort,
     code: heapSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'shell-sort',
@@ -157,7 +161,7 @@ export const ALGORITHMS = [
     space: 'O(1)',
     run: shellSort,
     code: shellSortCode,
-    createInput: () => randomArray(12),
+    createInput: () => randomArray(ARRAY_SIZE),
   },
   {
     id: 'linear-search',
@@ -199,7 +203,7 @@ export const ALGORITHMS = [
     space: 'O(n)',
     run: stack,
     code: stackCode,
-    createInput: () => randomStackOps(12),
+    createInput: () => randomStackOps(ARRAY_SIZE),
   },
   {
     id: 'queue',
@@ -213,7 +217,7 @@ export const ALGORITHMS = [
     space: 'O(n)',
     run: queue,
     code: queueCode,
-    createInput: () => randomStackOps(12),
+    createInput: () => randomStackOps(ARRAY_SIZE),
   },
 ]
 

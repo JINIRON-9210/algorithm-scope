@@ -1,3 +1,5 @@
+import { VALUE_MAX } from '../config';
+
 export const queueCode = [
   'def enqueue(value):',
   '    q.append(value)',
@@ -15,7 +17,7 @@ export function* queue(ops) {
     size += op.type === 'push' ? 1 : -1;
     slots = Math.max(slots, size);
   }
-  const fixed = { slots, maxValue: 99 };
+  const fixed = { slots, maxValue: VALUE_MAX };
 
   const frontMark = () => (q.length ? { 0: 'front' } : {});
 

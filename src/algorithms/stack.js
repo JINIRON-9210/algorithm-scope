@@ -1,3 +1,5 @@
+import { VALUE_MAX } from '../config';
+
 export const stackCode = [
   'def push(value):',
   '    st.append(value)',
@@ -15,7 +17,7 @@ export function* stack(ops) {
     size += op.type === 'push' ? 1 : -1;
     slots = Math.max(slots, size);
   }
-  const fixed = { slots, maxValue: 99 };
+  const fixed = { slots, maxValue: VALUE_MAX };
 
   const topMark = () => (st.length ? { [st.length - 1]: 'top' } : {});
 

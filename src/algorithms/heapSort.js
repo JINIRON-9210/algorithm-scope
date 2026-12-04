@@ -40,7 +40,7 @@ export function* heapSort(input) {
 
       yield {
         array: [...arr],
-        marks: withSorted({ [root]: 'active', [big]: 'compare' }),
+        marks: withSorted({ [root]: 'compare', [big]: 'compare' }),
         message: `부모 ${arr[root]}, 더 큰 자식 ${arr[big]}를 비교합니다.`,
         line: 5
       };
@@ -57,7 +57,7 @@ export function* heapSort(input) {
       } else {
         yield {
           array: [...arr],
-          marks: withSorted({ [root]: 'active', [big]: 'compare' }),
+          marks: withSorted({ [root]: 'compare', [big]: 'compare' }),
           message: `부모가 더 크거나 같으므로 멈춥니다.`,
           line: 8
         };
@@ -84,7 +84,7 @@ export function* heapSort(input) {
 
   yield {
     array: [...arr],
-    marks: { 0: 'active' },
+    marks: {},
     message: `최대 힙이 완성되었습니다. 맨 앞의 ${arr[0]}이(가) 가장 큰 값입니다.`,
   };
 

@@ -61,7 +61,7 @@ export function* quickSort(input) {
     for (let j = lo; j < hi; j++) {
       yield {
         array: [...arr],
-        marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'active', [j]: 'compare' }),
+        marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'next', [j]: 'compare' }),
         message: `${arr[j]}, 피벗 ${pivot}을(를) 비교합니다.`,
         line: 6
       };
@@ -77,7 +77,7 @@ export function* quickSort(input) {
         } else {
           yield {
             array: [...arr],
-            marks: focus(lo, hi, { [hi]: 'pivot', [j]: 'active' }),
+            marks: focus(lo, hi, { [hi]: 'pivot', [j]: 'next' }),
             message: `피벗보다 작고 이미 앞쪽에 있으므로 그대로 둡니다.`,
             line: 8
           };
@@ -86,7 +86,7 @@ export function* quickSort(input) {
       } else {
         yield {
           array: [...arr],
-          marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'active', [j]: 'compare' }),
+          marks: focus(lo, hi, { [hi]: 'pivot', [i]: 'next', [j]: 'compare' }),
           message: `피벗보다 크거나 같으므로 건너뜁니다.`,
           line: 9
         };

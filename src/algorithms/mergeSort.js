@@ -82,7 +82,7 @@ export function* mergeSort(input) {
         yield {
           array: [...arr],
           marks: focus(lo, hi, { ...range(i + 1, j, 'shift'), [i]: 'swap' }),
-          message: `${value}이(가) 더 작으므로 앞으로 끼워 넣고, 주황색 값들은 한 칸씩 뒤로 밀립니다.`,
+          message: `${value}이(가) 더 작으므로 앞으로 끼워 넣고, 나머지 값들은 한 칸씩 뒤로 밀립니다.`,
           line: 13
         };
         i++;

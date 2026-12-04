@@ -17,6 +17,7 @@ const COLORS = {
   pivot: "#a341ff",
   found: "#00b643",
   active: "#8cff4a",
+  next: "#8cff4a",
   dim: "#eff1f4",
   min: "#06b6d4",
   push: "#00b643",
@@ -33,7 +34,7 @@ const LABELS = {
   sorted: "정렬 완료",
   pivot: "기준(피벗)",
   found: "찾음",
-  active: "현재 위치",
+  active: "삽입할 값",
   dim: "탐색 제외",
   min: "최솟값 후보",
   push: "들어온 값",
@@ -41,7 +42,8 @@ const LABELS = {
   top: "맨 위(top)",
   front: "맨 앞(front)",
   partial: "임시 정렬",
-  shift: "한 칸 밀림"
+  shift: "한 칸 밀림",
+  next: "작은 값 들어갈 자리"
 };
 
 export default function Visualizer({ algorithm, code, input }) {

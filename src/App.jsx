@@ -29,7 +29,7 @@ function App() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-6">
+      <main className="max-w-5xl mx-auto px-4 pt-6 pb-100">
         {route ? <AlgorithmPage key={route} id={route} /> : <Home />}
       </main>
     </div>

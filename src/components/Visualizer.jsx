@@ -25,7 +25,7 @@ const COLORS = {
   top: "#ee883e",
   front: "#ee883e",
   partial: "#b6bdc4",
-  shift: "#ee883e"
+  shift: "#ee883e",
 };
 
 const LABELS = {
@@ -43,7 +43,7 @@ const LABELS = {
   front: "맨 앞(front)",
   partial: "임시 정렬",
   shift: "한 칸 밀림",
-  next: "작은 값 들어갈 자리"
+  next: "작은 값 들어갈 자리",
 };
 
 export default function Visualizer({ algorithm, code, input }) {
@@ -55,6 +55,7 @@ export default function Visualizer({ algorithm, code, input }) {
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [showCode, setShowCode] = useState(true);
   // 한 칸 앞으로 갈 때만 막대를 움직이고, 건너뛸 때는 바로 바꿈
   const [animate, setAnimate] = useState(false);
 
@@ -115,7 +116,12 @@ export default function Visualizer({ algorithm, code, input }) {
 
   // id 순으로 정렬해서 그림 → DOM 순서가 바뀌지 않아 transition이 끊기지 않음
   const bars = step.array
-    .map((v, i) => ({ id: barIds[idx][i], v, i, mark: step.marks?.[i] || "default" }))
+    .map((v, i) => ({
+      id: barIds[idx][i],
+      v,
+      i,
+      mark: step.marks?.[i] || "default",
+    }))
     .sort((a, b) => a.id - b.id);
 
   return (
@@ -125,7 +131,10 @@ export default function Visualizer({ algorithm, code, input }) {
           const h = (v / maxVal) * maxH;
           return (
             // 위치는 translateX로 이동 (SVG x 속성은 transition이 안 되는 브라우저가 있음)
-            <g key={id} style={{ transform: `translateX(${i * barW}px)`, transition }}>
+            <g
+              key={id}
+              style={{ transform: `translateX(${i * barW}px)`, transition }}
+            >
               {/* 최대 높이로 그린 뒤 scaleY로 줄임 (height 속성도 같은 이유) */}
               <rect
                 x={barGap}
@@ -157,16 +166,31 @@ export default function Visualizer({ algorithm, code, input }) {
         })}
       </svg>
       {code && (
-        <pre className="mt-4 rounded-lg bg-slate-900 p-4 text-sm text-slate-200 overflow-x-auto">
-          {code.map((text, i) => (
-            <div
-              key={i}
-              className={i === step.line ? "bg-yellow-400/30 text-white" : ""}
-            >
-              {text}
-            </div>
-          ))}
-        </pre>
+        <div className="relative mt-4 rounded-lg bg-slate-900 text-sm text-slate-200">
+          <button
+            onClick={() => setShowCode((s) => !s)}
+            className="absolute top-2 right-4 text-slate-400 hover:text-white"
+          >
+            {showCode ? "▼ 접기" : "▶ 펼치기"}
+          </button>
+
+          {showCode ? (
+            <pre className="px-4 pt-2 pb-4 overflow-x-auto">
+              {code.map((text, i) => (
+                <div
+                  key={i}
+                  className={
+                    i === step.line ? "bg-yellow-400/30 text-white" : ""
+                  }
+                >
+                  {text}
+                </div>
+              ))}
+            </pre>
+          ) : (
+            <div className="py-2">&nbsp;</div>
+          )}
+        </div>
       )}
       <p className="mt-3 min-h-6 text-center text-slate-700">{step.message}</p>
 

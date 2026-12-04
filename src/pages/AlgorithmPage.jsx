@@ -12,7 +12,7 @@ export default function AlgorithmPage({ id }) {
     return (
       <div className="text-center py-16">
         <p className="text-slate-600">해당 알고리즘을 찾을 수 없습니다.</p>
-        <a href="#/" className="mt-4 inline-block text-blue-600">← 목록으로</a>
+        <a href="#/" className="mt-4 inline-block text-brand">← 목록으로</a>
       </div>
     )
   }
@@ -26,11 +26,11 @@ export default function AlgorithmPage({ id }) {
 
   return (
     <div className="mx-auto" style={{ maxWidth: PAGE_MAX_WIDTH }}>
-      <a href="#/" className="text-sm text-slate-500 hover:text-blue-600">← 목록으로</a>
+      <a href="#/" className="text-sm text-slate-500 hover:text-brand">← 목록으로</a>
 
       <div className="mt-3 mb-4 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700">{category?.name}</span>
+          <span className="text-xs px-2 py-1 rounded-full bg-brand-50 text-brand-700">{category?.name}</span>
           <h1 className="mt-2 text-2xl md:text-3xl font-bold">{algo.name}</h1>
           <p className="text-sm text-slate-400">{algo.english}</p>
         </div>

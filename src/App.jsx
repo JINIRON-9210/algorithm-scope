@@ -23,7 +23,7 @@ function App() {
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
           {/* 줄 높이는 글자 크기의 4/3배 (기존 text-2xl과 같은 비율) */}
           <a href="#/" className="font-bold" style={{ fontSize: LOGO_FONT_SIZE, lineHeight: 4 / 3 }}>
-            Algorithm<span className="text-blue-600">Scope</span>
+            Algorithm<span className="text-brand">Scope</span>
           </a>
           <span className="hidden sm:block text-sm text-slate-500">눈으로 배우는 알고리즘·자료구조</span>
         </div>

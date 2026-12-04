@@ -6,11 +6,12 @@ import {
   BAR_WIDTH_RATIO,
   ANIM_DURATION,
   ANIM_MAX_RATIO,
+  BRAND_COLOR,
 } from "../config";
 import { assignBarIds } from "../utils/barIds";
 
 const COLORS = {
-  default: "#0062ff",
+  default: BRAND_COLOR,
   compare: "#facc15",
   swap: "#b61010",
   sorted: "#7c8188",
@@ -200,7 +201,7 @@ export default function Visualizer({ algorithm, code, input }) {
         max={last}
         value={idx}
         onChange={(e) => go(Number(e.target.value))}
-        className="w-full mt-3"
+        className="w-full mt-3 accent-brand"
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -217,7 +218,7 @@ export default function Visualizer({ algorithm, code, input }) {
           ◀ 이전
         </button>
         <button
-          className="px-4 py-2 rounded bg-blue-600 text-white w-24"
+          className="px-4 py-2 rounded bg-brand text-white w-24"
           onClick={togglePlay}
         >
           {isPlaying ? "⏸ 정지" : atEnd ? "↻ 다시" : "▶ 재생"}

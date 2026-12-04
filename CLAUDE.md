@@ -23,6 +23,7 @@
 - 조절 가능한 설정값은 src/config.js 에 모은다. 새 설정값도 여기에 추가한다
 - config.js에는 최종 값만 적고, 계산은 사용하는 코드에서 한다
 - config 값을 쓰는 크기 지정은 Tailwind 클래스 대신 style 속성을 쓴다
+- 대표 색상은 config.js의 BRAND_COLOR 하나로 관리한다. 파란색 계열 Tailwind 클래스 대신 brand 색을 쓴다
 ## 코드 줄 강조 규칙
 - 화면용 ○○Code는 파이썬 문법으로 작성 (실제 실행 코드는 JavaScript 그대로)
 - 모범답안: src/algorithms/bubbleSort.js 의 bubbleSortCode. 표기 스타일을 이것과 통일

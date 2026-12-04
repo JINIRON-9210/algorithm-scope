@@ -30,7 +30,7 @@ export default function Home() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="검색 (예: 버블, ㅂㅂ, sort)"
-          className="mt-6 w-full max-w-md px-4 py-3 rounded-xl border bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="mt-6 w-full max-w-md px-4 py-3 rounded-xl border bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
         />
       </section>
 
@@ -68,7 +68,7 @@ export default function Home() {
                 <a
                   key={a.id}
                   href={`#/${a.id}`}
-                  className="block bg-white rounded-xl p-4 border shadow-sm hover:border-blue-400 hover:shadow transition"
+                  className="block bg-white rounded-xl p-4 border shadow-sm hover:border-brand-400 hover:shadow transition"
                 >
                   <div className="flex items-baseline justify-between">
                     <h3 className="font-semibold">{a.name}</h3>

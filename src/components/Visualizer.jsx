@@ -13,7 +13,7 @@ const COLORS = {
   default: "#3b82f6",
   compare: "#facc15",
   swap: "#b61010",
-  sorted: "#94a3b8",
+  sorted: "#7c8188",
   pivot: "#a855f7",
   found: "#22c55e",
   active: "#ee883e",
@@ -23,6 +23,7 @@ const COLORS = {
   pop: "#b61010",
   top: "#ee883e",
   front: "#ee883e",
+  partial: "#b6bdc4",
 };
 
 const LABELS = {
@@ -38,6 +39,7 @@ const LABELS = {
   pop: "나갈 값",
   top: "맨 위(top)",
   front: "맨 앞(front)",
+  partial: "임시 정렬",
 };
 
 export default function Visualizer({ algorithm, code, input }) {

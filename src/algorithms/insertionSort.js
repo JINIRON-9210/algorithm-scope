@@ -14,9 +14,9 @@ export function* insertionSort(input) {
   const n = arr.length;
 
   // limit 앞쪽은 "정렬된 구간"으로 회색 표시
-  const prefix = (limit, extra = {}) => {
+  const prefix = (limit, extra = {}, mark = 'partial') => {
     const m = {};
-    for (let k = 0; k < limit; k++) m[k] = 'sorted';
+    for (let k = 0; k < limit; k++) m[k] = mark;
     return { ...m, ...extra };
   };
 
@@ -66,5 +66,5 @@ export function* insertionSort(input) {
     }
   }
 
-  yield { array: [...arr], marks: prefix(n), message: '정렬이 완료되었습니다.' };
+  yield { array: [...arr], marks: prefix(n, {}, 'sorted'), message: '정렬이 완료되었습니다.' };
 }

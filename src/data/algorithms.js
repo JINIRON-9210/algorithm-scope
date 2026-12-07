@@ -15,6 +15,8 @@ import {
   ARRAY_SIZE,
   STACK_MIN_SIZE,
   STACK_MAX_SIZE,
+  QUEUE_MIN_SIZE,
+  QUEUE_MAX_SIZE,
 } from '../config'
 
 // VALUE_MIN ~ VALUE_MAX 사이의 정수 하나
@@ -66,10 +68,9 @@ export const randomStackOps = (count = ARRAY_SIZE, maxSize = Infinity) => {
   return ops
 }
 
-// 스택 입력: 용량을 STACK_MIN_SIZE~STACK_MAX_SIZE 중 하나로 정하고, 연산은 용량 안에서 무작위로
-export const stackInput = () => {
-  const capacity =
-    Math.floor(Math.random() * (STACK_MAX_SIZE - STACK_MIN_SIZE + 1)) + STACK_MIN_SIZE
+// 스택·큐 입력: 용량을 min~max 중 하나로 정하고, 연산은 용량 안에서 무작위로
+export const capacityInput = (min, max) => () => {
+  const capacity = Math.floor(Math.random() * (max - min + 1)) + min
   return { ops: randomStackOps(ARRAY_SIZE, capacity), capacity }
 }
 
@@ -219,7 +220,7 @@ export const ALGORITHMS = [
     run: stack,
     code: stackCode,
     view: 'stack', // 막대그래프 대신 가로 상자 화면
-    createInput: stackInput,
+    createInput: capacityInput(STACK_MIN_SIZE, STACK_MAX_SIZE),
   },
   {
     id: 'queue',
@@ -233,7 +234,8 @@ export const ALGORITHMS = [
     space: 'O(n)',
     run: queue,
     code: queueCode,
-    createInput: () => randomStackOps(ARRAY_SIZE),
+    view: 'queue', // 막대그래프 대신 가로 상자 화면
+    createInput: capacityInput(QUEUE_MIN_SIZE, QUEUE_MAX_SIZE),
   },
 ]
 

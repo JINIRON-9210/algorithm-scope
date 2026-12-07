@@ -17,6 +17,11 @@ export const ARRAY_SIZE = 12
 export const STACK_MIN_SIZE = 5
 export const STACK_MAX_SIZE = 7
 
+// 큐 용량(상자 칸 수)의 최솟값과 최댓값 (개)
+// 새 데이터마다 이 사이에서 무작위로 하나 정해짐
+export const QUEUE_MIN_SIZE = 5
+export const QUEUE_MAX_SIZE = 7
+
 // ===== 재생 =====
 
 // 1배속일 때 다음 단계로 넘어가기까지 걸리는 시간 (ms)

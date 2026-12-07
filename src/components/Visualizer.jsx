@@ -54,13 +54,15 @@ const BOX_KINDS = {
   stack: {
     wall: "left",
     exitSide: "right",
-    mouthSign: "⇄",
+    leftSign: null,
+    rightSign: "⇄", // 넣고 빼는 곳이 같음
     pointer: { label: "top", at: "last" },
   },
   queue: {
     wall: null,
     exitSide: "left",
-    mouthSign: "←",
+    leftSign: "←", // 나가는 곳
+    rightSign: "←", // 들어오는 곳
     pointer: { label: "front", at: "first" },
   },
 };
@@ -73,7 +75,15 @@ export default function Visualizer({ algorithm, code, input, view }) {
   // 단계 목록과 막대 id는 입력이 바뀔 때 한 번만 계산
   const { steps, barIds, movedIds } = useMemo(() => {
     const steps = [...algorithm(input)];
-    const barIds = assignBarIds(steps.map((s) => s.array));
+    // 'pop' 표시 칸 = 다음 단계에서 빠질 칸 (같은 값이 있어도 어느 상자가 빠지는지 정확히 알기 위함)
+    const leaving = steps.map((s) => {
+      const hit = Object.entries(s.marks || {}).find(([, m]) => m === "pop");
+      return hit ? Number(hit[0]) : -1;
+    });
+    const barIds = assignBarIds(
+      steps.map((s) => s.array),
+      leaving,
+    );
     return { steps, barIds, movedIds: findMovedIds(barIds) };
   }, [algorithm, input]);
   const [idx, setIdx] = useState(0);

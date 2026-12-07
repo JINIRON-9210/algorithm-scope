@@ -10,14 +10,16 @@ export const stackCode = [
 export function* stack({ ops, capacity }) {
   const st = [];
 
-  // 막대 칸 수와 높이 기준을 처음부터 고정 (스택 크기가 변해도 화면이 출렁이지 않게)
+  // 상자 칸 수를 처음부터 고정 (스택 크기가 변해도 상자 크기와 전체 폭이 출렁이지 않게)
+  // 먼저 연산 중 가장 많이 쌓이는 개수를 구함
   let size = 0;
   let slots = 1;
   for (const op of ops) {
     size += op.type === 'push' ? 1 : -1;
     slots = Math.max(slots, size);
   }
-  // 칸 수는 용량으로 고정 (실제로 덜 쌓여도 상자 크기가 일정하게)
+  // 칸 수는 용량 이상으로 (실제로 덜 쌓여도 상자 크기가 일정하게)
+  // maxValue는 막대그래프용 높이 기준이라 상자 화면에서는 쓰지 않음
   const fixed = { slots: Math.max(slots, capacity ?? 0), maxValue: VALUE_MAX };
 
   const topMark = () => (st.length ? { [st.length - 1]: 'top' } : {});

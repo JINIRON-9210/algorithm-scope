@@ -2,12 +2,29 @@
 // 이전 단계와 같은 값끼리 짝지어 id를 이어받고,
 // 같은 값이 여러 개면 위치가 가까운 것끼리 먼저 짝짓는다. 짝이 없으면 새 id.
 // 예) [12, 31, 7] → [12, 7, 31] 이면 id는 [0, 1, 2] → [0, 2, 1]
-export function assignBarIds(arrays) {
+//
+// leaving: (선택) 단계마다 "다음 단계에서 빠질 칸 번호" (스택·큐의 'pop' 표시 칸, 없으면 -1)
+// 값만으로는 어느 칸이 빠졌는지 알 수 없을 때를 위한 힌트
+// 예) [5, 5, 6] → [5, 6]: 스택이면 뒤쪽, 큐면 앞쪽 5가 빠진 것
+export function assignBarIds(arrays, leaving = []) {
   let nextId = 0;
   let prev = []; // 이전 단계의 값 목록
   let prevIds = []; // 이전 단계의 id 목록
 
-  return arrays.map((arr) => {
+  return arrays.map((arr, k) => {
+    // 이전 단계에서 빠질 칸이 표시돼 있고, 지금 배열이 "그 칸만 뺀 것"과 같으면
+    // 이전 id에서 그 칸만 빼서 그대로 이어받음 (같은 값이 있어도 정확함)
+    const out = k > 0 ? (leaving[k - 1] ?? -1) : -1;
+    if (out >= 0 && arr.length === prev.length - 1) {
+      const rest = prev.filter((_, i) => i !== out);
+      if (rest.every((v, i) => v === arr[i])) {
+        const ids = prevIds.filter((_, i) => i !== out);
+        prev = arr;
+        prevIds = ids;
+        return ids;
+      }
+    }
+
     const ids = new Array(arr.length).fill(null);
     const usedPrev = new Set();
 

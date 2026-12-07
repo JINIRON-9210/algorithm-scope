@@ -50,9 +50,9 @@ export const searchInput = (sorted) => () => {
   return { array, target: pickTarget(array) }
 }
 
-// push/pop 연산 순서를 무작위로 생성 (비어 있을 땐 항상 push, 꽉 차 있을 땐 항상 pop)
-// maxSize를 주지 않으면 개수 제한 없음 (큐)
-export const randomStackOps = (count = ARRAY_SIZE, maxSize = Infinity) => {
+// 스택·큐 공용: 넣기/빼기 연산 순서를 무작위로 생성
+// 비어 있을 땐 항상 넣기, maxSize만큼 꽉 차 있을 땐 항상 빼기
+export const randomOps = (count, maxSize) => {
   const ops = []
   let size = 0
   for (let i = 0; i < count; i++) {
@@ -71,7 +71,7 @@ export const randomStackOps = (count = ARRAY_SIZE, maxSize = Infinity) => {
 // 스택·큐 입력: 용량을 min~max 중 하나로 정하고, 연산은 용량 안에서 무작위로
 export const capacityInput = (min, max) => () => {
   const capacity = Math.floor(Math.random() * (max - min + 1)) + min
-  return { ops: randomStackOps(ARRAY_SIZE, capacity), capacity }
+  return { ops: randomOps(ARRAY_SIZE, capacity), capacity }
 }
 
 export const CATEGORIES = [

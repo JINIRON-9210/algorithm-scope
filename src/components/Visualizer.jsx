@@ -25,8 +25,6 @@ const COLORS = {
   min: "#06b6d4",
   push: "#8cff4a",
   pop: "#ee883e",
-  top: "#ee883e",
-  front: "#ee883e",
   partial: "#b6bdc4",
   shift: "#ee883e",
 };
@@ -42,8 +40,6 @@ const LABELS = {
   min: "최솟값 후보",
   push: "들어온 값",
   pop: "나갈 값",
-  top: "맨 위(top)",
-  front: "맨 앞(front)",
   partial: "임시 정렬",
   shift: "한 칸 밀림",
   next: "작은 값 들어갈 자리",

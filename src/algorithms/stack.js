@@ -7,7 +7,7 @@ export const stackCode = [
   '    return st.pop()',
 ]
 
-export function* stack(ops) {
+export function* stack({ ops, capacity }) {
   const st = [];
 
   // 막대 칸 수와 높이 기준을 처음부터 고정 (스택 크기가 변해도 화면이 출렁이지 않게)
@@ -17,7 +17,8 @@ export function* stack(ops) {
     size += op.type === 'push' ? 1 : -1;
     slots = Math.max(slots, size);
   }
-  const fixed = { slots, maxValue: VALUE_MAX };
+  // 칸 수는 용량으로 고정 (실제로 덜 쌓여도 상자 크기가 일정하게)
+  const fixed = { slots: Math.max(slots, capacity ?? 0), maxValue: VALUE_MAX };
 
   const topMark = () => (st.length ? { [st.length - 1]: 'top' } : {});
 

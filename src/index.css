@@ -10,3 +10,12 @@
   --color-brand-500: color-mix(in oklab, var(--color-brand) 85%, white);
   --color-brand-700: color-mix(in oklab, var(--color-brand) 90%, black);
 }
+
+/* 상자 화면(BoxView): 새 상자가 입구 바깥(--enter-from)에서 들어와 제자리에 놓임.
+   to를 적지 않아 끝 위치는 상자 자신의 transform(자기 칸)이 된다 */
+@keyframes box-enter {
+  from {
+    transform: translateX(var(--enter-from));
+    opacity: 0;
+  }
+}

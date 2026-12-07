@@ -39,7 +39,7 @@ export default function AlgorithmPage({ id }) {
         </button>
       </div>
 
-      <Visualizer key={seed} algorithm={algo.run} code={algo.code} input={input} />
+      <Visualizer key={seed} algorithm={algo.run} code={algo.code} input={input} view={algo.view} />
 
       <div className="mt-6 grid gap-3 md:grid-cols-3">
         <div className="md:col-span-3 bg-white rounded-xl border p-4">

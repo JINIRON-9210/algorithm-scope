@@ -9,7 +9,13 @@ import { linearSearch, linearSearchCode } from '../algorithms/linearSearch'
 import { binarySearch, binarySearchCode } from '../algorithms/binarySearch'
 import { stack, stackCode } from '../algorithms/stack'
 import { queue, queueCode } from '../algorithms/queue'
-import { VALUE_MIN, VALUE_MAX, ARRAY_SIZE } from '../config'
+import {
+  VALUE_MIN,
+  VALUE_MAX,
+  ARRAY_SIZE,
+  STACK_MIN_SIZE,
+  STACK_MAX_SIZE,
+} from '../config'
 
 // VALUE_MIN ~ VALUE_MAX 사이의 정수 하나
 const randomValue = () => Math.floor(Math.random() * (VALUE_MAX - VALUE_MIN + 1)) + VALUE_MIN
@@ -42,12 +48,14 @@ export const searchInput = (sorted) => () => {
   return { array, target: pickTarget(array) }
 }
 
-// push/pop 연산 순서를 무작위로 생성 (비어 있을 땐 항상 push)
-export const randomStackOps = (count = ARRAY_SIZE) => {
+// push/pop 연산 순서를 무작위로 생성 (비어 있을 땐 항상 push, 꽉 차 있을 땐 항상 pop)
+// maxSize를 주지 않으면 개수 제한 없음 (큐)
+export const randomStackOps = (count = ARRAY_SIZE, maxSize = Infinity) => {
   const ops = []
   let size = 0
   for (let i = 0; i < count; i++) {
-    if (size === 0 || Math.random() < 0.6) {
+    const mustPop = size >= maxSize
+    if (size === 0 || (!mustPop && Math.random() < 0.6)) {
       ops.push({ type: 'push', value: randomValue() })
       size++
     } else {
@@ -56,6 +64,13 @@ export const randomStackOps = (count = ARRAY_SIZE) => {
     }
   }
   return ops
+}
+
+// 스택 입력: 용량을 STACK_MIN_SIZE~STACK_MAX_SIZE 중 하나로 정하고, 연산은 용량 안에서 무작위로
+export const stackInput = () => {
+  const capacity =
+    Math.floor(Math.random() * (STACK_MAX_SIZE - STACK_MIN_SIZE + 1)) + STACK_MIN_SIZE
+  return { ops: randomStackOps(ARRAY_SIZE, capacity), capacity }
 }
 
 export const CATEGORIES = [
@@ -203,7 +218,8 @@ export const ALGORITHMS = [
     space: 'O(n)',
     run: stack,
     code: stackCode,
-    createInput: () => randomStackOps(ARRAY_SIZE),
+    view: 'stack', // 막대그래프 대신 가로 상자 화면
+    createInput: stackInput,
   },
   {
     id: 'queue',

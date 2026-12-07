@@ -10,6 +10,7 @@ import {
   CODE_TOGGLE_DURATION,
 } from "../config";
 import { assignBarIds, findMovedIds } from "../utils/barIds";
+import BoxView from "./BoxView";
 
 const COLORS = {
   default: BRAND_COLOR,
@@ -22,8 +23,8 @@ const COLORS = {
   next: "#8cff4a",
   dim: "#eff1f4",
   min: "#06b6d4",
-  push: "#00b643",
-  pop: "#b61010",
+  push: "#8cff4a",
+  pop: "#ee883e",
   top: "#ee883e",
   front: "#ee883e",
   partial: "#b6bdc4",
@@ -48,7 +49,27 @@ const LABELS = {
   next: "작은 값 들어갈 자리",
 };
 
-export default function Visualizer({ algorithm, code, input }) {
+// 상자 화면(BoxView) 종류별 설정: 스택/큐 차이는 여기서 props로 넘김
+const BOX_KINDS = {
+  stack: {
+    wall: "left",
+    exitSide: "right",
+    mouthSign: "⇄",
+    pointer: { label: "top", at: "last" },
+  },
+  queue: {
+    wall: null,
+    exitSide: "left",
+    mouthSign: "←",
+    pointer: { label: "front", at: "first" },
+  },
+};
+
+// 상자 화면에서 범례로 보여줄 표시 (top/front는 색이 아니라 글자로 보여줌)
+const BOX_LEGEND = ["push", "pop"];
+
+export default function Visualizer({ algorithm, code, input, view }) {
+  const boxKind = BOX_KINDS[view]; // 없으면 막대그래프
   // 단계 목록과 막대 id는 입력이 바뀔 때 한 번만 계산
   const { steps, barIds, movedIds } = useMemo(() => {
     const steps = [...algorithm(input)];
@@ -99,8 +120,9 @@ export default function Visualizer({ algorithm, code, input }) {
     steps.forEach((s) =>
       Object.values(s.marks || {}).forEach((m) => set.add(m)),
     );
-    return [...set];
-  }, [steps]);
+    const used = [...set];
+    return boxKind ? used.filter((m) => BOX_LEGEND.includes(m)) : used;
+  }, [steps, boxKind]);
 
   const n = Math.max(step.array.length, step.slots || 0, 1);
   const maxVal = step.maxValue || Math.max(...step.array, 1);
@@ -169,6 +191,19 @@ export default function Visualizer({ algorithm, code, input }) {
 
   return (
     <div className="bg-white rounded-xl shadow p-4 md:p-6">
+      {boxKind ? (
+        <BoxView
+          array={step.array}
+          ids={barIds[idx]}
+          prevIds={idx > 0 ? barIds[idx - 1] : []}
+          marks={step.marks}
+          slots={step.slots}
+          colors={{ default: COLORS.default, push: COLORS.push, pop: COLORS.pop }}
+          animate={animate}
+          animTime={animTime}
+          {...boxKind}
+        />
+      ) : (
       <svg viewBox={`0 0 ${W} ${H + 20}`} className="w-full">
         {/* 아래층: 모든 막대를 id 순서로 (순서가 고정이라 transition이 끊기지 않음) */}
         <g>{bars.map((b) => renderBar(b, { withLabel: true, opacity: 1 }))}</g>
@@ -184,6 +219,7 @@ export default function Visualizer({ algorithm, code, input }) {
           )}
         </g>
       </svg>
+      )}
       {code && (
         // 접힌 높이(min-h-9 = 36px)는 예전 빈 줄과 같음: py-2 위아래 8px + text-sm 한 줄 20px
         <div

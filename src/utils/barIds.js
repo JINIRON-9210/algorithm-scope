@@ -35,3 +35,18 @@ export function assignBarIds(arrays) {
     return ids;
   });
 }
+
+// 단계마다 "이전 단계와 칸 번호가 달라진 막대 id" 집합을 돌려준다.
+// 첫 단계와 새로 생긴 막대(이전 단계에 없던 id)는 움직이지 않은 것으로 본다.
+// 예) id [0, 1, 2] → [0, 2, 1] 이면 { 1, 2 }
+export function findMovedIds(barIds) {
+  return barIds.map((ids, k) => {
+    const moved = new Set();
+    if (k === 0) return moved;
+    const prevPos = new Map(barIds[k - 1].map((id, pos) => [id, pos]));
+    ids.forEach((id, pos) => {
+      if (prevPos.has(id) && prevPos.get(id) !== pos) moved.add(id);
+    });
+    return moved;
+  });
+}

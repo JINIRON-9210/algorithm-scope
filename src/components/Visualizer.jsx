@@ -9,7 +9,7 @@ import {
   BRAND_COLOR,
   CODE_TOGGLE_DURATION,
 } from "../config";
-import { assignBarIds } from "../utils/barIds";
+import { assignBarIds, findMovedIds } from "../utils/barIds";
 
 const COLORS = {
   default: BRAND_COLOR,
@@ -50,9 +50,10 @@ const LABELS = {
 
 export default function Visualizer({ algorithm, code, input }) {
   // 단계 목록과 막대 id는 입력이 바뀔 때 한 번만 계산
-  const { steps, barIds } = useMemo(() => {
+  const { steps, barIds, movedIds } = useMemo(() => {
     const steps = [...algorithm(input)];
-    return { steps, barIds: assignBarIds(steps.map((s) => s.array)) };
+    const barIds = assignBarIds(steps.map((s) => s.array));
+    return { steps, barIds, movedIds: findMovedIds(barIds) };
   }, [algorithm, input]);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -126,46 +127,62 @@ export default function Visualizer({ algorithm, code, input }) {
     }))
     .sort((a, b) => a.id - b.id);
 
+  // 막대 하나 그리기: 위치·높이·색·transition은 아래층과 위층이 똑같이 씀
+  // opacity는 transition에 넣지 않아 바로 바뀜
+  const renderBar = ({ id, v, i, mark }, { withLabel, opacity }) => {
+    const h = (v / maxVal) * maxH;
+    return (
+      // 위치는 translateX로 이동 (SVG x 속성은 transition이 안 되는 브라우저가 있음)
+      <g
+        key={id}
+        style={{ transform: `translateX(${i * barW}px)`, transition, opacity }}
+      >
+        {/* 최대 높이로 그린 뒤 scaleY로 줄임 (height 속성도 같은 이유) */}
+        <rect
+          x={barGap}
+          y={H - maxH}
+          width={barThick}
+          height={maxH}
+          rx={3}
+          fill={COLORS[mark]}
+          style={{
+            transform: `scaleY(${h / maxH})`,
+            transformOrigin: "bottom",
+            transformBox: "fill-box",
+            transition,
+          }}
+        />
+        {withLabel && n <= 20 && (
+          <text
+            x={barW / 2}
+            y={H + 15}
+            textAnchor="middle"
+            fontSize="12"
+            fill="#475569"
+          >
+            {v}
+          </text>
+        )}
+      </g>
+    );
+  };
+
   return (
     <div className="bg-white rounded-xl shadow p-4 md:p-6">
       <svg viewBox={`0 0 ${W} ${H + 20}`} className="w-full">
-        {bars.map(({ id, v, i, mark }) => {
-          const h = (v / maxVal) * maxH;
-          return (
-            // 위치는 translateX로 이동 (SVG x 속성은 transition이 안 되는 브라우저가 있음)
-            <g
-              key={id}
-              style={{ transform: `translateX(${i * barW}px)`, transition }}
-            >
-              {/* 최대 높이로 그린 뒤 scaleY로 줄임 (height 속성도 같은 이유) */}
-              <rect
-                x={barGap}
-                y={H - maxH}
-                width={barThick}
-                height={maxH}
-                rx={3}
-                fill={COLORS[mark]}
-                style={{
-                  transform: `scaleY(${h / maxH})`,
-                  transformOrigin: "bottom",
-                  transformBox: "fill-box",
-                  transition,
-                }}
-              />
-              {n <= 20 && (
-                <text
-                  x={barW / 2}
-                  y={H + 15}
-                  textAnchor="middle"
-                  fontSize="12"
-                  fill="#475569"
-                >
-                  {v}
-                </text>
-              )}
-            </g>
-          );
-        })}
+        {/* 아래층: 모든 막대를 id 순서로 (순서가 고정이라 transition이 끊기지 않음) */}
+        <g>{bars.map((b) => renderBar(b, { withLabel: true, opacity: 1 }))}</g>
+
+        {/* 위층: 같은 막대를 한 번 더 그리되, 이번 단계에서 자리가 바뀐 막대만 보이게
+            → 움직이는 막대가 다른 막대 뒤로 가려지지 않음 */}
+        <g style={{ pointerEvents: "none" }}>
+          {bars.map((b) =>
+            renderBar(b, {
+              withLabel: false,
+              opacity: animate && movedIds[idx].has(b.id) ? 1 : 0,
+            }),
+          )}
+        </g>
       </svg>
       {code && (
         // 접힌 높이(min-h-9 = 36px)는 예전 빈 줄과 같음: py-2 위아래 8px + text-sm 한 줄 20px

@@ -1,5 +1,3 @@
-import { VALUE_MAX } from '../config';
-
 export const stackCode = [
   'def push(value):',
   '    st.append(value)',
@@ -20,7 +18,7 @@ export function* stack({ ops, capacity }) {
   }
   // 칸 수는 용량 이상으로 (실제로 덜 쌓여도 상자 크기가 일정하게)
   // maxValue는 막대그래프용 높이 기준이라 상자 화면에서는 쓰지 않음
-  const fixed = { slots: Math.max(slots, capacity ?? 0), maxValue: VALUE_MAX };
+  const fixed = { slots: Math.max(slots, capacity ?? 0) };
 
   const topMark = () => (st.length ? { [st.length - 1]: 'top' } : {});
 

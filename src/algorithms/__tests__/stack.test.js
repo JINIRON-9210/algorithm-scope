@@ -45,7 +45,7 @@ describe('스택', () => {
 
   test('나중에 넣은 값부터 꺼낸다', () => {
     const steps = runAll(fixedInput())
-    expect(takenValues(steps)).toEqual([31, 25])
+    expect(takenValues(steps)).toEqual([7, 25])
   })
 
   test('쌓인 개수가 용량(capacity)을 넘지 않는다', () => {

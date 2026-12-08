@@ -1,16 +1,67 @@
-# React + Vite
+# AlgorithmScope
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+정렬·탐색 알고리즘과 스택·큐를 **한 단계씩** 움직이며 보여주는 한국어 시각화 웹사이트입니다.
 
-Currently, two official plugins are available:
+🔗 **사이트 바로가기: https://jiniron-9210.github.io/algorithm-scope/**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 주요 기능
 
-## React Compiler
+- **11가지 알고리즘·자료구조 시각화**
+  - 정렬: 버블, 선택, 삽입, 병합, 퀵, 힙, 셸
+  - 탐색: 선형, 이진
+  - 자료구조: 스택, 큐
+- **단계별 재생**: 재생·일시정지, 이전·다음, 단계 바로 원하는 위치 이동
+- **배속 조절**: 0.2배 ~ 8배
+- **코드 줄 강조**: 지금 단계가 코드의 어느 줄인지 함께 표시 (접기·펼치기 가능)
+- **움직임 애니메이션**: 막대가 자리를 바꾸고, 스택·큐 상자가 들어오고 나가는 모습
+- **상태별 색상과 범례**: 비교, 교환, 임시 정렬, 정렬 완료 등
+- **초성 검색**: `ㅂㅂ`만 입력해도 "버블 정렬" 검색
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 기술 스택
 
-## Expanding the ESLint configuration
+| 구분 | 사용 기술 |
+|---|---|
+| 화면 | React, Tailwind CSS, SVG |
+| 개발 도구 | Vite, ESLint, Prettier |
+| 배포 | GitHub Pages (gh-pages) |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+백엔드 없이 브라우저에서만 동작하는 정적 웹사이트입니다.
+
+## 실행 방법
+
+Node.js가 설치되어 있어야 합니다.
+
+```bash
+git clone https://github.com/JINIRON-9210/algorithm-scope.git
+cd algorithm-scope
+npm install
+npm run dev
+```
+
+## 동작 원리
+
+각 알고리즘은 **제너레이터 함수**(`function*`)로 작성되어, 한 단계가 끝날 때마다
+그 순간의 상태(배열, 색상 표시, 설명 문장, 코드 줄 번호)를 **스냅샷**으로 내보냅니다.
+
+```
+알고리즘 (yield 스냅샷) → Visualizer (스냅샷 목록 저장) → 화면 (지금 단계의 스냅샷 그리기)
+```
+
+알고리즘은 "무엇이 일어났는지"만 기록하고, 그리는 일은 화면 쪽이 맡기 때문에
+재생·되감기·배속 조절이 자유롭고, 막대그래프와 상자 화면처럼 보여주는 방식도 바꿔 끼울 수 있습니다.
+
+## 폴더 구조
+
+```
+src/
+├── algorithms/   알고리즘 (스냅샷을 내보내는 제너레이터 + 보기용 코드)
+├── components/   Visualizer(재생·막대그래프), BoxView(스택·큐 상자 화면)
+├── data/         알고리즘 목록과 입력 데이터 생성
+├── pages/        목록 화면(Home), 알고리즘 화면(AlgorithmPage)
+├── utils/        막대 id 짝짓기, 글자색 자동 선택, 초성 검색
+└── config.js     숫자 범위, 재생 속도, 크기, 대표 색상 등 조절값 모음
+```
+
+## 만든 사람
+
+이정진 · [GitHub](https://github.com/JINIRON-9210)

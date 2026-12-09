@@ -166,6 +166,11 @@ export function* cocktailShakerSort(input) {
 
         start++;
     }
+    yield {
+        array: [...arr],
+        marks: withSorted(),
+        message: `한 번도 스왑되지 않았으므로 반복을 종료합니다.`,
+    };
     for (let k = 0; k < n; k++) sorted.add(k);
     yield {
         array: [...arr],

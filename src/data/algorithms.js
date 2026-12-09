@@ -118,7 +118,7 @@ export const ALGORITHMS = [
     },
     {
         id: "cocktail-shaker-sort",
-        name: "칵테일셰이커 정렬",
+        name: "칵테일 셰이커 정렬",
         english: "Cocktail Shaker Sort",
         category: "sorting",
         summary: "버블 정렬을 앞뒤로 왕복하며 양쪽 끝을 함께 정리하는 정렬",

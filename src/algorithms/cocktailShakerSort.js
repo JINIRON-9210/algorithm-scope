@@ -60,7 +60,7 @@ export function* cocktailShakerSort(input) {
             line: 3,
         };
         for (let i = start; i < end; i++) {
-            if (isNewCircle){
+            if (isNewCircle) {
                 yield {
                     array: [...arr],
                     marks: withSorted(),
@@ -97,8 +97,8 @@ export function* cocktailShakerSort(input) {
         sorted.add(end);
         yield {
             array: [...arr],
-            marks: withSorted({[end]: "sorted"}),
-            message: `왼쪽 반복 ${start+1}회가 끝났습니다.`,
+            marks: withSorted({ [end]: "sorted" }),
+            message: `왼쪽 반복 ${start + 1}회가 끝났습니다.`,
         };
 
         if (!swapped) {
@@ -123,7 +123,7 @@ export function* cocktailShakerSort(input) {
         };
 
         for (let i = end - 1; i >= start; i--) {
-            if (isNewCircle){
+            if (isNewCircle) {
                 yield {
                     array: [...arr],
                     marks: withSorted(),
@@ -160,17 +160,20 @@ export function* cocktailShakerSort(input) {
         sorted.add(start);
         yield {
             array: [...arr],
-            marks: withSorted({[start]: "sorted"}),
-            message: `오른쪽 반복 ${start+1}회가 끝났습니다.`,
+            marks: withSorted({ [start]: "sorted" }),
+            message: `오른쪽 반복 ${start + 1}회가 끝났습니다.`,
         };
-
+        if (!swapped) {
+            yield {
+                array: [...arr],
+                marks: withSorted(),
+                message: `한 번도 스왑되지 않았으므로 반복을 종료합니다.`,
+                line: 0,
+            };
+            break;
+        }
         start++;
     }
-    yield {
-        array: [...arr],
-        marks: withSorted(),
-        message: `한 번도 스왑되지 않았으므로 반복을 종료합니다.`,
-    };
     for (let k = 0; k < n; k++) sorted.add(k);
     yield {
         array: [...arr],

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AlgorithmScope Icon">
+  <defs>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+
+  
+  <line x1="47.3" y1="47.3" x2="58.5" y2="58.5" stroke="url(#iconGrad)" stroke-width="5.25" stroke-linecap="round" />
+
+  
+  <circle cx="30" cy="30" r="22.5" fill="none" stroke="url(#iconGrad)" stroke-width="4.5" />
+
+  
+  <rect x="19.125" y="27.75" width="5.25" height="12" rx="1.5" fill="#38BDF8" />
+  <rect x="27.375" y="18.75" width="5.25" height="21" rx="1.5" fill="#22D3EE" />
+  <rect x="35.625" y="23.25" width="5.25" height="16.5" rx="1.5" fill="#818CF8" />
+</svg>

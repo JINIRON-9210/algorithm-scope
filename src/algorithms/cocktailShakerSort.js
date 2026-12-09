@@ -64,7 +64,7 @@ export function* cocktailShakerSort(input) {
                 yield {
                     array: [...arr],
                     marks: withSorted(),
-                    message: `새로운 루프를 시작합니다.`,
+                    message: `다음 단계를 시작합니다.`,
                     line: 3,
                 };
             }
@@ -94,11 +94,11 @@ export function* cocktailShakerSort(input) {
             }
             isNewCircle = true;
         }
-
+        sorted.add(end);
         yield {
             array: [...arr],
             marks: withSorted({[end]: "sorted"}),
-            message: `왼쪽 정렬 ${start+1}회가 끝났습니다.`,
+            message: `왼쪽 반복 ${start+1}회가 끝났습니다.`,
         };
 
         if (!swapped) {
@@ -127,7 +127,7 @@ export function* cocktailShakerSort(input) {
                 yield {
                     array: [...arr],
                     marks: withSorted(),
-                    message: `새로운 루프를 시작합니다.`,
+                    message: `다음 단계를 시작합니다.`,
                     line: 16,
                 };
             }
@@ -150,21 +150,23 @@ export function* cocktailShakerSort(input) {
             } else {
                 yield {
                     array: [...arr],
-                    marks: withSorted({ [i]: "swap", [i + 1]: "swap" }),
+                    marks: withSorted({ [i]: "compare", [i + 1]: "compare" }),
                     message: `오른쪽이 더 크므로 건너뜁니다.`,
                     line: 20,
                 };
             }
             isNewCircle = true;
         }
+        sorted.add(start);
         yield {
             array: [...arr],
             marks: withSorted({[start]: "sorted"}),
-            message: `오른쪽 정렬 ${start+1}회가 끝났습니다.`,
+            message: `오른쪽 반복 ${start+1}회가 끝났습니다.`,
         };
 
         start++;
     }
+    for (let k = 0; k < n; k++) sorted.add(k);
     yield {
         array: [...arr],
         marks: withSorted(),

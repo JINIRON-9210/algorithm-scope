@@ -11,7 +11,6 @@ export const cocktailShakerSortCode = [
     " ",
     "    if not swapped:",
     "        break",
-    " ",
     "    end -= 1",
     "    swapped = False",
     " ",
@@ -23,7 +22,6 @@ export const cocktailShakerSortCode = [
     "            pass",
     " ",
     "    start += 1",
-    " ",
     "return arr",
 ];
 

@@ -117,7 +117,7 @@ export function* cocktailShakerSort(input) {
             array: [...arr],
             marks: withSorted(),
             message: `오른쪽에서 정렬을 시작합니다.`,
-            line: 16,
+            line: 15,
         };
 
         for (let i = end - 1; i >= start; i--) {
@@ -126,7 +126,7 @@ export function* cocktailShakerSort(input) {
                     array: [...arr],
                     marks: withSorted(),
                     message: `다음 단계를 시작합니다.`,
-                    line: 16,
+                    line: 15,
                 };
             }
 
@@ -134,7 +134,7 @@ export function* cocktailShakerSort(input) {
                 array: [...arr],
                 marks: withSorted({ [i]: "compare", [i + 1]: "compare" }),
                 message: `${arr[i]}, ${arr[i + 1]}를 비교합니다.`,
-                line: 17,
+                line: 16,
             };
             if (arr[i] > arr[i + 1]) {
                 [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
@@ -143,14 +143,14 @@ export function* cocktailShakerSort(input) {
                     array: [...arr],
                     marks: withSorted({ [i]: "swap", [i + 1]: "swap" }),
                     message: `왼쪽이 더 크므로 자리를 바꿉니다.`,
-                    line: 18,
+                    line: 17,
                 };
             } else {
                 yield {
                     array: [...arr],
                     marks: withSorted({ [i]: "compare", [i + 1]: "compare" }),
                     message: `오른쪽이 더 크므로 건너뜁니다.`,
-                    line: 20,
+                    line: 19,
                 };
             }
             isNewCircle = true;

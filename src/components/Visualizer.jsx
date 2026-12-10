@@ -79,6 +79,7 @@ export default function Visualizer({ algorithm, code, input, view }) {
     const barIds = assignBarIds(
       steps.map((s) => s.array),
       leaving,
+      steps.map((s) => s.marks),
     );
     return { steps, barIds, movedIds: findMovedIds(barIds) };
   }, [algorithm, input]);

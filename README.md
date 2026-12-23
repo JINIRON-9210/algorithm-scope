@@ -7,7 +7,7 @@
 ## 주요 기능
 
 - **11가지 알고리즘·자료구조 시각화**
-  - 정렬: 버블, 선택, 삽입, 병합, 퀵, 힙, 셸
+  - 정렬: 버블, 선택, 삽입, 병합, 퀵, 힙, 셸, 칵테일 셰이커
   - 탐색: 선형, 이진
   - 자료구조: 스택, 큐
 - **단계별 재생**: 재생·일시정지, 이전·다음, 단계 바로 원하는 위치 이동
@@ -22,7 +22,7 @@
 | 구분 | 사용 기술 |
 |---|---|
 | 화면 | React, Tailwind CSS, SVG |
-| 개발 도구 | Vite, ESLint, Prettier |
+| 개발 도구 | Vite, ESLint, Prettier, Vitest |
 | 배포 | GitHub Pages (gh-pages) |
 
 백엔드 없이 브라우저에서만 동작하는 정적 웹사이트입니다.
@@ -36,6 +36,12 @@ git clone https://github.com/JINIRON-9210/algorithm-scope.git
 cd algorithm-scope
 npm install
 npm run dev
+```
+
+테스트는 아래 명령으로 실행합니다.
+
+```bash
+npm test
 ```
 
 ## 동작 원리
